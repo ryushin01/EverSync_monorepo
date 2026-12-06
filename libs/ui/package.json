@@ -1,6 +1,6 @@
 {
   "name": "@eversync/ui",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "private": true,
   "type": "module",
   "description": "로고·디자인 토큰·웹 공통 컴포넌트(Emotion)",
@@ -11,8 +11,7 @@
     "./vite": "./src/brand/vite-plugin.ts",
     "./fonts.css": "./src/fonts.css",
     "./fonts-picking.css": "./src/fonts-picking.css",
-    "./fonts-admin.css": "./src/fonts-admin.css",
-    "./fonts-admin-ko.css": "./src/fonts-admin-ko.css"
+    "./fonts-admin.css": "./src/fonts-admin.css"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

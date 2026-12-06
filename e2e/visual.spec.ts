@@ -25,12 +25,6 @@ for (const viewport of VIEWPORTS) {
         await page.clock.setFixedTime(FIXED_NOW);
         await page.goto(await resolvePath(page, target.path));
         await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
-        // 어드민 한글 글꼴(1.3MB)은 첫 화면 뒤(load 후 2초)에 받으므로 다 받을 때까지 기다림
-        if (target.path.startsWith("admin")) {
-          await page.waitForFunction(() =>
-            [...document.fonts].some((f) => f.family.includes("OneStore") && f.status === "loaded"),
-          );
-        }
         await page.evaluate(() => document.fonts.ready);
         const slug =
           target.path.replace(/\?.*$/, "").replace(/\W+/g, "-").replace(/-$/, "") || "hub";

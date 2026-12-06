@@ -2,6 +2,15 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.5 - 2026-12-06
+
+### 제거
+
+- 눈누 글꼴 KBO 다이아고딕체(피킹)·원스토어 모바일고딕 본문체(어드민)와 그 `@font-face`·글꼴 파일 3개(`libs/ui/src/fonts/`). 눈누 라이선스가 파일 복제·배포 금지라 저장소에 둘 수 없어 되돌림. 한글은 다시 시스템 글꼴. Fjalla One(피킹)·Archivo Narrow(어드민) 영문·숫자 글꼴은 그대로
+- 어드민 한글 글꼴 지연 로드(`deferKoreanFont`, `fonts-admin-ko.css`)와 미리 받기 플러그인의 woff 지원, 시각 회귀의 어드민 한글 글꼴 대기. 어드민 Lighthouse 성능은 0.87 수준으로 돌아옴
+- 시각 회귀 기준 이미지(피킹·어드민)를 한글이 시스템 글꼴인 모습으로 다시 갱신
+- 번들 예산(피킹 CSS 500 B, 어드민 CSS 650 B)은 내리지 않고 그대로 둠
+
 ## 1.4.4 - 2026-12-06
 
 ### 변경

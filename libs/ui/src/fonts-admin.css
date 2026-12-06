@@ -1,7 +1,4 @@
-/*
- * 유통사 어드민 글꼴. 영문·숫자는 Archivo Narrow(OFL, @fontsource), 한글은 원스토어 모바일고딕 본문체(눈누, 임베딩 허용).
- * 한글 @font-face는 `fonts-admin-ko.css`에 따로 두고 첫 화면 뒤에 받습니다(main.tsx).
- */
+/* 유통사 어드민 글꼴. 영문·숫자는 Archivo Narrow(OFL, @fontsource)이고 한글은 시스템 고딕·명조로 떨어집니다. */
 @import "@fontsource/archivo-narrow/latin-400.css";
 @import "@fontsource/archivo-narrow/latin-600.css";
 @import "@fontsource/archivo-narrow/latin-700.css";
@@ -9,9 +6,9 @@
 
 :root {
   --font-display:
-    "Archivo Narrow", "OneStore Mobile Gothic", "Arial Narrow", "Apple SD Gothic Neo", sans-serif;
+    "Archivo Narrow", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-body:
-    "Archivo Narrow", "OneStore Mobile Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui,
-    sans-serif;
-  --font-serif: "PT Serif", "OneStore Mobile Gothic", "AppleMyungjo", georgia, serif;
+    "Archivo Narrow", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    system-ui, sans-serif;
+  --font-serif: "PT Serif", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", georgia, serif;
 }
