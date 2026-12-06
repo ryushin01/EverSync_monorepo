@@ -30,7 +30,7 @@ jobs:
       name: production
       url: https://eversync-ryushin01.pages.dev/
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
