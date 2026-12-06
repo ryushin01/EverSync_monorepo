@@ -48,7 +48,8 @@ body,
   background: transparent;
   color: #ece6dc;
   font-family:
-    "Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    "Barlow Condensed", "Gowun Dodum", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR",
+    sans-serif;
   font-size: 15px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -110,7 +111,8 @@ body,
   background: transparent;
   color: #aaa59d;
   font-family:
-    "Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    "Barlow Condensed", "Gowun Dodum", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR",
+    sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   cursor: pointer;

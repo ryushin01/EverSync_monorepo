@@ -2,6 +2,20 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.5 - 2026-12-06
+
+### 변경
+
+- 한글 글꼴 적용(전부 `@fontsource`, OFL): 점주 앱 Gowun Dodum, 피킹 태블릿 Black Han Sans, 유통사 어드민 Nanum Gothic(400·700). 한글은 글자 묶음별 조각이라 쓰는 글자의 조각만 받음. 허브는 그대로
+- 어드민 영문·숫자 Archivo Narrow → Roboto Condensed. 점주 앱은 `fonts-owner.css`로 나눔(허브는 `fonts.css` 그대로)
+- 시각 회귀 기준 이미지를 새 글꼴로 갱신
+- 번들 예산: 점주 앱 CSS 1 kB → 1.2 kB(1.07 kB, 새 한글 `@font-face` 조각 선언 때문). 피킹·어드민 CSS 예산(500 B·650 B)은 내리지 않고 그대로
+
+### 제거
+
+- 눈누 글꼴 KBO 다이아고딕체(피킹)·원스토어 모바일고딕 본문체(어드민)와 글꼴 파일 3개. 눈누 라이선스가 파일 복제·배포 금지라 저장소에 둘 수 없어 되돌림
+- 어드민 한글 지연 로드(`deferKoreanFont`, `fonts-admin-ko.css`)와 테스트, 미리 받기 플러그인의 woff 지원, 시각 회귀의 어드민 한글 대기, 쓰지 않는 `@fontsource/archivo-narrow`
+
 ## 1.4.4 - 2026-12-06
 
 ### 변경

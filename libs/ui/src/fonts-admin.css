@@ -1,17 +1,15 @@
-/*
- * 유통사 어드민 글꼴. 영문·숫자는 Archivo Narrow(OFL, @fontsource), 한글은 원스토어 모바일고딕 본문체(눈누, 임베딩 허용).
- * 한글 @font-face는 `fonts-admin-ko.css`에 따로 두고 첫 화면 뒤에 받습니다(main.tsx).
- */
-@import "@fontsource/archivo-narrow/latin-400.css";
-@import "@fontsource/archivo-narrow/latin-600.css";
-@import "@fontsource/archivo-narrow/latin-700.css";
+/* 유통사 어드민 글꼴. 영문·숫자는 Roboto Condensed, 한글은 Nanum Gothic(모두 OFL, @fontsource, 한글은 글자 묶음별 조각을 쓸 때만 받음). */
+@import "@fontsource/roboto-condensed/latin-400.css";
+@import "@fontsource/roboto-condensed/latin-600.css";
+@import "@fontsource/roboto-condensed/latin-700.css";
 @import "@fontsource/pt-serif/latin-400-italic.css";
+@import "@fontsource/nanum-gothic/korean-400.css";
+@import "@fontsource/nanum-gothic/korean-700.css";
 
 :root {
   --font-display:
-    "Archivo Narrow", "OneStore Mobile Gothic", "Arial Narrow", "Apple SD Gothic Neo", sans-serif;
+    "Roboto Condensed", "Nanum Gothic", "Arial Narrow", "Apple SD Gothic Neo", sans-serif;
   --font-body:
-    "Archivo Narrow", "OneStore Mobile Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui,
-    sans-serif;
-  --font-serif: "PT Serif", "OneStore Mobile Gothic", "AppleMyungjo", georgia, serif;
+    "Roboto Condensed", "Nanum Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-serif: "PT Serif", "Nanum Gothic", "AppleMyungjo", georgia, serif;
 }

@@ -1,4 +1,4 @@
-import "@eversync/ui/fonts.css";
+import "@eversync/ui/fonts-owner.css";
 import "./web.css";
 
 import { StrictMode } from "react";

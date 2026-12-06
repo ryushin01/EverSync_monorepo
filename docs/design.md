@@ -21,7 +21,7 @@
 | `warn` / `danger` / `ok` | `#f2a65a` / `#ff7a6b` / `#8fd4a4` | 곧 만료 / 만료·결품 / 완료    | 4.5:1 이상      |
 
 - 글꼴: 제목·버튼·캡션 Barlow Condensed(400·500·600), 부제 PT Serif Italic, 본문 시스템 고딕. 한글 부제는 `font-synthesis: none`으로 가짜 기울임을 막습니다.
-- 화면별 글꼴(1.4.4): 피킹 태블릿은 영문·숫자 Fjalla One + 한글 KBO 다이아고딕체(`fonts-picking.css`), 어드민은 영문·숫자 Archivo Narrow + 한글 원스토어 모바일고딕 본문체(`fonts-admin.css`). 허브·점주 앱은 그대로(`fonts.css`). 앱 CSS가 `--font-display`·`--font-body`·`--font-serif` 변수를 정하고 토큰 `fonts`가 그 변수를 읽습니다. 한글 파일은 눈누 라이선스상 수정 금지라 서브셋 없이 원본 그대로 두고 `unicode-range`로 한글이 있을 때만 받습니다.
+- 화면별 글꼴: 점주 앱은 영문·숫자 Barlow Condensed + 한글 Gowun Dodum(`fonts-owner.css`), 피킹 태블릿은 Fjalla One + Black Han Sans(`fonts-picking.css`), 어드민은 Roboto Condensed + Nanum Gothic(`fonts-admin.css`), 허브는 Barlow Condensed + 시스템 한글(`fonts.css`). 모두 `@fontsource`(OFL)이고 한글은 글자 묶음별 조각(`unicode-range`)이라 쓰는 글자의 조각만 받습니다. 앱 CSS가 `--font-display`·`--font-body`·`--font-serif` 변수를 정하고 토큰 `fonts`가 그 변수를 읽습니다. 눈누 폰트는 라이선스상 파일 복제·배포 금지라 쓰지 않습니다.
 - 화면 축별: 첫 화면 728px, 점주 앱 최대 560px(아래 탭 막대), 피킹·어드민 1080px(피킹은 56px 큰 버튼과 오른쪽 진행 패널)
 
 ## 접근성
