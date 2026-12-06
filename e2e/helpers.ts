@@ -63,6 +63,8 @@ export async function resolvePath(page: Page, path: string): Promise<string> {
       .getByRole("link", { name: /^PO-/ })
       .first()
       .getAttribute("href");
+    // 목록 화면의 글꼴 요청이 끝나기 전에 다른 주소로 이동하면 브라우저가 요청을 중단해 '실패한 요청'으로 기록되므로 기다린다
+    await page.waitForLoadState("networkidle");
     return href ?? path;
   }
   if (!path.includes("__PICKING__")) return path;
@@ -71,5 +73,6 @@ export async function resolvePath(page: Page, path: string): Promise<string> {
     .getByRole("link", { name: /이어서 담기/ })
     .first()
     .getAttribute("href");
+  await page.waitForLoadState("networkidle");
   return href ?? path;
 }
