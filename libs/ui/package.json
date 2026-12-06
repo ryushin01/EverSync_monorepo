@@ -1,6 +1,6 @@
 {
   "name": "@eversync/ui",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "private": true,
   "type": "module",
   "description": "로고·디자인 토큰·웹 공통 컴포넌트(Emotion)",
@@ -9,17 +9,22 @@
     "./tokens": "./src/tokens.ts",
     "./brand": "./src/brand/index.ts",
     "./vite": "./src/brand/vite-plugin.ts",
-    "./fonts.css": "./src/fonts.css"
+    "./fonts.css": "./src/fonts.css",
+    "./fonts-picking.css": "./src/fonts-picking.css",
+    "./fonts-admin.css": "./src/fonts-admin.css",
+    "./fonts-admin-ko.css": "./src/fonts-admin-ko.css"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
     "@eversync/data": "workspace:*",
     "@eversync/domain": "workspace:*",
-    "@emotion/react": "^11.14.0",
+    "@fontsource/archivo-narrow": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/fjalla-one": "^5.3.0",
     "@fontsource/pt-serif": "^5.3.0",
     "lucide-react": "^1.77.0"
   },

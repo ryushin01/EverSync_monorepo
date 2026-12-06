@@ -614,7 +614,13 @@ importers:
       '@eversync/domain':
         specifier: workspace:*
         version: link:../domain
+      '@fontsource/archivo-narrow':
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource/barlow-condensed':
+        specifier: ^5.3.0
+        version: 5.3.0
+      '@fontsource/fjalla-one':
         specifier: ^5.3.0
         version: 5.3.0
       '@fontsource/pt-serif':
@@ -1139,8 +1145,14 @@ packages:
   '@feature-sliced/steiger-plugin@0.8.2':
     resolution: {integrity: sha512-Gmc6b2GhjAT+Y+cQfHaCT+R1PnSuoOFcS6qsYtCnY8WjVH1FyT18FWJnhUjMyw4jN1Oqg0jSj5xeDDLs2InWoA==}
 
+  '@fontsource/archivo-narrow@5.3.0':
+    resolution: {integrity: sha512-fK2Y7PdIP23+t5Dp7gh9n94zxTCdHD6M955aJ8QzR6RvW+5WgmryKySEvaCUAeSLXzA113hyW0BwEHHxHADX7Q==}
+
   '@fontsource/barlow-condensed@5.3.0':
     resolution: {integrity: sha512-RA7MmIx0v3eQ6Gcf74qLVLOwLB0GpPOzx+eU9iG/AmCnSJGcIWYeU8y6CEMGZ210MGwGg5CZhzLkkvyZdTTk1g==}
+
+  '@fontsource/fjalla-one@5.3.0':
+    resolution: {integrity: sha512-KYJMzU/5Ab7cD7lMiSM8SlqYSuWIb7GOKLH408VfeTZ9JT13j6ctuIbjFYmgQlNYJRVxDf/fxo0TAH9bt/YhMw==}
 
   '@fontsource/pt-serif@5.3.0':
     resolution: {integrity: sha512-ST+j/byBGZw6H+TQMX78o6Qlngfj2Va/Q9fAJxq54Is1ZQk1/FhBIuqyJcLmnpi0trG8V/hWO9Bx6ZY09A0DBQ==}
@@ -6769,7 +6781,11 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
+  '@fontsource/archivo-narrow@5.3.0': {}
+
   '@fontsource/barlow-condensed@5.3.0': {}
+
+  '@fontsource/fjalla-one@5.3.0': {}
 
   '@fontsource/pt-serif@5.3.0': {}
 

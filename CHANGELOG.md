@@ -2,6 +2,21 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.4 - 2026-12-06
+
+### 변경
+
+- 화면별 글꼴 적용: 피킹 태블릿은 영문·숫자 Fjalla One(`@fontsource`) + 한글 KBO 다이아고딕체(눈누, 임베딩 허용·수정 금지라 서브셋 없이 원본 medium·bold), 유통사 어드민은 영문·숫자 Archivo Narrow + 한글 원스토어 모바일고딕 본문체(눈누, 원본 그대로). 한글 파일은 `unicode-range`로 한글이 있을 때만 받음. 어드민 한글 파일(1.3MB)은 첫 화면이 안정된 뒤(load 후 2초) 받음: 첫 화면 경로에 두면 Lighthouse 성능이 0.87 → 0.75(기준선)로 떨어졌고, 이렇게 하면 0.84~0.88. 받기 전에는 시스템 한글로 보임
+- 앱마다 글꼴 CSS(`fonts-picking.css`·`fonts-admin.css`)가 `--font-*` 변수를 정하고 토큰 `fonts`가 읽음. 허브·점주 앱은 기본값(Barlow Condensed·시스템 한글) 그대로
+- 피킹 첫 화면 글꼴 미리 받기를 Fjalla One·KBO medium·PT Serif 이탤릭으로 바꿈(미리 받기 플러그인이 woff도 찾음). Lighthouse 피킹 성능 1.0 유지(미리 받기 전에는 0.75). 오프라인 E2E의 글꼴 확인을 앱별 영문 글꼴로 바꿈
+- 시각 회귀 기준 이미지(피킹·어드민)를 새 글꼴로 갱신
+
+- 번들 예산: 피킹 CSS 300 B → 500 B(468 B), 어드민 CSS 300 B → 650 B(605 B). 새 글꼴 `@font-face` 선언 때문(글꼴 파일은 예산 밖)
+
+### 보류
+
+- 점주 앱 한글 "여기어때 잘난체 고딕": 눈누 표기가 "임베딩·BI/CI 조건부 허용"이라 웹 임베딩 허용 여부가 분명하지 않아 적용하지 않음(점주 앱은 그대로)
+
 ## 1.4.3 - 2026-12-06
 
 ### 변경

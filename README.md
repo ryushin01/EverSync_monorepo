@@ -1,7 +1,7 @@
 # EverSync(에버싱크) - 발주에서 정산까지
 
 [![CI](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.4.3-00a6ed)
+![version](https://img.shields.io/badge/version-1.4.4-00a6ed)
 
 식당이 내일 팔 메뉴 수를 넣으면 레시피로 필요한 식자재 양을 계산하고, 영업일까지 유통기한이 남은 재고를 뺀 만큼 발주합니다. 그 발주가 **창고 피킹 → 출고 → 납품 검수 → 정산**까지 끊기지 않고 이어지는, 점주·창고·유통사를 하나로 잇는 서비스입니다.
 
@@ -108,15 +108,19 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 
 ## 서드파티 고지
 
-| 자료                                        | 라이선스    | 출처                                                          |
-| ------------------------------------------- | ----------- | ------------------------------------------------------------- |
-| Barlow Condensed(제목·버튼 글꼴)            | SIL OFL 1.1 | Jeremy Tribby, `@fontsource/barlow-condensed`                 |
-| PT Serif Italic(부제 글꼴)                  | SIL OFL 1.1 | ParaType, `@fontsource/pt-serif`                              |
-| Lucide 아이콘                               | ISC         | `lucide-react`, `lucide-react-native`                         |
-| EverSync 로고(무한대 표시)·파비콘·OG 이미지 | 직접 제작   | `libs/ui/src/brand/logo.svg`에서 크기별 이미지를 만듦         |
-| 디자인 레퍼런스                             | 사용 허락   | The Last Reviews — Amnistie internationale Canada francophone |
+| 자료                                        | 라이선스                                    | 출처                                                          |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------- |
+| Barlow Condensed(제목·버튼 글꼴)            | SIL OFL 1.1                                 | Jeremy Tribby, `@fontsource/barlow-condensed`                 |
+| PT Serif Italic(부제 글꼴)                  | SIL OFL 1.1                                 | ParaType, `@fontsource/pt-serif`                              |
+| Fjalla One(피킹 태블릿 영문·숫자)           | SIL OFL 1.1                                 | Sorkin Type, `@fontsource/fjalla-one`                         |
+| Archivo Narrow(어드민 영문·숫자)            | SIL OFL 1.1                                 | Omnibus-Type, `@fontsource/archivo-narrow`                    |
+| KBO 다이아고딕체(피킹 태블릿 한글)          | 눈누 상업용 무료(웹 임베딩 허용, 수정 금지) | (사)한국야구위원회, `libs/ui/src/fonts/`에 원본 그대로        |
+| 원스토어 모바일고딕 본문체(어드민 한글)     | 눈누 상업용 무료(웹 임베딩 허용, 수정 금지) | (주)원스토어, `libs/ui/src/fonts/`에 원본 그대로              |
+| Lucide 아이콘                               | ISC                                         | `lucide-react`, `lucide-react-native`                         |
+| EverSync 로고(무한대 표시)·파비콘·OG 이미지 | 직접 제작                                   | `libs/ui/src/brand/logo.svg`에서 크기별 이미지를 만듦         |
+| 디자인 레퍼런스                             | 사용 허락                                   | The Last Reviews — Amnistie internationale Canada francophone |
 
-한글은 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등)로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
+한글은 허브·점주 앱이 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등), 피킹 태블릿이 KBO 다이아고딕체, 어드민이 원스토어 모바일고딕 본문체로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
 
 ## 문서
 

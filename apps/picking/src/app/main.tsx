@@ -1,4 +1,4 @@
-import "@eversync/ui/fonts.css";
+import "@eversync/ui/fonts-picking.css";
 
 import { AppStoreProvider } from "@eversync/data/react";
 import { GlobalStyles } from "@eversync/ui";

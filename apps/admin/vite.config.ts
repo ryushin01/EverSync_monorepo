@@ -1,4 +1,10 @@
-import { appBase, eversyncBrand, eversyncSecurityMeta, siteBaseDefine } from "@eversync/ui/vite";
+import {
+  appBase,
+  eversyncBrand,
+  eversyncFontPreload,
+  eversyncSecurityMeta,
+  siteBaseDefine,
+} from "@eversync/ui/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -10,6 +16,8 @@ export default defineConfig({
     react({ jsxImportSource: "@emotion/react" }),
     eversyncBrand("admin"),
     eversyncSecurityMeta(),
+    // 첫 화면 글꼴(영문·숫자 Archivo Narrow 400·600)을 미리 받아 글꼴 교체로 LCP가 밀리지 않게 함
+    eversyncFontPreload(["archivo-narrow-latin-400-normal", "archivo-narrow-latin-600-normal"]),
   ],
   define: siteBaseDefine(),
   server: { port: 4203, strictPort: true },

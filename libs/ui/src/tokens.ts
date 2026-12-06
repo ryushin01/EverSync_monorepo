@@ -22,10 +22,13 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  /** 영문 대문자 제목·숫자. 한글은 시스템 고딕으로 떨어짐 */
-  display: `"Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`,
-  serif: `"PT Serif", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", Georgia, serif`,
-  body: `"Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif`,
+  /**
+   * 영문 대문자 제목·숫자. 한글은 시스템 고딕으로 떨어짐.
+   * 피킹·어드민은 `fonts-picking.css`·`fonts-admin.css`가 `--font-*` 변수로 그 화면의 글꼴을 덮어씀(없으면 뒤의 기본값).
+   */
+  display: `var(--font-display, "Barlow Condensed", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif)`,
+  serif: `var(--font-serif, "PT Serif", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", Georgia, serif)`,
+  body: `var(--font-body, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif)`,
 } as const;
 
 export const space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 40, xxl: 72 } as const;

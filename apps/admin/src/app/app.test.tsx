@@ -96,4 +96,10 @@ describe("유통사 어드민", () => {
     );
     expect(store.getState().orders.filter((order) => order.status === "delivered")).toHaveLength(3);
   });
+
+  it("없는 주소는 안내와 처음으로 가는 링크를 보여 준다", async () => {
+    setup("/nowhere");
+    expect(await screen.findByRole("heading", { level: 1, name: "없는 화면" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "흐름으로" })).toBeInTheDocument();
+  });
 });
