@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { logoImage, logoSrcSet, logoWidthFor } from "./brand";
-import { eversyncBrand } from "./brand/vite-plugin";
+import { eversyncBrand, eversyncFontPreload } from "./brand/vite-plugin";
 import { TextField } from "./components/field";
 import { Logo } from "./components/logo";
 import { Shell } from "./components/shell";
@@ -77,6 +77,53 @@ describe("브랜드 플러그인", () => {
     const json = JSON.stringify(await Reflect.apply(handler, {}, [html, {}]));
     expect(json).toContain('"property":"og:description","content":"여러 줄 설명"');
     expect(json).toContain('"name":"twitter:description","content":"여러 줄 설명"');
+  });
+});
+
+describe("글꼴 미리 받기 플러그인", () => {
+  it("빌드 결과에서 고른 글꼴(해시가 붙은 이름)만 앱 경로 기준 preload 링크로 넣는다", async () => {
+    const plugin = eversyncFontPreload([
+      "barlow-condensed-latin-400-normal",
+      "pt-serif-latin-400-italic",
+    ]);
+    const configHook = plugin.configResolved;
+    const configResolved = typeof configHook === "function" ? configHook : configHook?.handler;
+    if (!configResolved) throw new Error("configResolved 없음");
+    await Reflect.apply(configResolved, {}, [{ base: "/picking/" }]);
+    const hook = plugin.transformIndexHtml;
+    const handler = typeof hook === "function" ? hook : hook?.handler;
+    if (!handler) throw new Error("transformIndexHtml 없음");
+    const bundle = {
+      "assets/barlow-condensed-latin-400-normal-Dc2u_eUW.woff2": {},
+      "assets/barlow-condensed-latin-500-normal-BgYH2mbd.woff2": {},
+      "assets/pt-serif-latin-400-italic-zg5EJ2cW.woff2": {},
+      "assets/index-DR6hpuox.js": {},
+    };
+    const tags: unknown = await Reflect.apply(handler, {}, ["<html></html>", { bundle }]);
+    expect(tags).toEqual([
+      {
+        tag: "link",
+        attrs: {
+          rel: "preload",
+          href: "/picking/assets/barlow-condensed-latin-400-normal-Dc2u_eUW.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossorigin: true,
+        },
+        injectTo: "head",
+      },
+      {
+        tag: "link",
+        attrs: {
+          rel: "preload",
+          href: "/picking/assets/pt-serif-latin-400-italic-zg5EJ2cW.woff2",
+          as: "font",
+          type: "font/woff2",
+          crossorigin: true,
+        },
+        injectTo: "head",
+      },
+    ]);
   });
 });
 

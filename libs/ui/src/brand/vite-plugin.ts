@@ -181,6 +181,44 @@ function contentSecurityPolicy(): string {
   );
 }
 
+/**
+ * 글꼴 미리 받기: 첫 화면에서 쓰는 웹 글꼴을 `<link rel="preload">`로 HTML과 함께 일찍 받게 함.
+ * 글꼴이 늦게 오면 font-display: swap으로 글자를 다시 그려 LCP가 밀림
+ * (피킹 첫 화면 Lighthouse에서 6번 중 3번이 LCP 0.8초 → 3.9초, 미리 받으면 6번 모두 0.8초).
+ * 파일 이름에 해시가 붙으므로 빌드 결과에서 이름 앞부분(`barlow-condensed-latin-400-normal` 등)으로 찾음.
+ * CSS의 @font-face는 CORS(anonymous)로 받으므로 crossorigin을 붙여야 미리 받은 파일을 다시 씀.
+ */
+export function eversyncFontPreload(fonts: readonly string[]): Plugin {
+  let base = "/";
+  return {
+    name: "eversync-font-preload",
+    apply: "build",
+    configResolved(config) {
+      base = config.base;
+    },
+    transformIndexHtml(_html, ctx) {
+      const files = Object.keys(ctx.bundle ?? {}).filter((file) => file.endsWith(".woff2"));
+      return fonts.flatMap((font): HtmlTagDescriptor[] => {
+        const file = files.find((name) => name.split("/").pop()?.startsWith(`${font}-`));
+        if (!file) return [];
+        return [
+          {
+            tag: "link",
+            attrs: {
+              rel: "preload",
+              href: `${base}${file}`,
+              as: "font",
+              type: "font/woff2",
+              crossorigin: true,
+            },
+            injectTo: "head",
+          },
+        ];
+      });
+    },
+  };
+}
+
 export function eversyncSecurityMeta(): Plugin {
   return {
     name: "eversync-security-meta",

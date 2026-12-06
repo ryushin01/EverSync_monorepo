@@ -2,6 +2,13 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.3 - 2026-12-06
+
+### 변경
+
+- 성능: 피킹 태블릿 첫 화면의 웹 글꼴 3개(Barlow Condensed 400·600, PT Serif 이탤릭)를 `<link rel="preload">`로 HTML과 함께 받음(빌드 플러그인 `eversyncFontPreload`, 해시가 붙은 파일 이름을 빌드 결과에서 찾음). 글꼴이 늦게 와 `font-display: swap`으로 글자를 다시 그리면 LCP가 밀렸음: Lighthouse에서 6번 중 3번이 LCP 3.9초였는데 6번 모두 0.8초, 성능 점수 0.88 → 1.0(이 Mac 기준)
+- CI에서 피킹 성능 점수가 0.73까지 떨어져 기준(0.79)을 오가던 원인. 같은 코드의 11-27 판도 이 Mac에서는 0.88로 같아, 코드가 아니라 CI 러너가 느려지면서 늦은 글꼴 교체가 더 자주 LCP를 밀어낸 것
+
 ## 1.4.2 - 2026-12-06
 
 ### 변경
