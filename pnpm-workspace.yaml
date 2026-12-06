@@ -25,3 +25,5 @@ overrides:
   "gaxios@>=7 <7.3.1": ^7.3.1
   # cloudevents(@rocicorp/zero)는 require("uuid").v4만 씀
   "uuid@<11.1.1": ^11.1.1
+  # minimatch 11.0.6~11.0.9: 공유 패턴 캐시의 프로토타입 키 우회(11.0.10에서 고침, 2026-12-05 경고)
+  "minimatch@>=11.0.6 <11.0.10": ^11.0.10
