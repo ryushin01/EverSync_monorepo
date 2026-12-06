@@ -1,16 +1,16 @@
-/* 피킹 태블릿 글꼴. 영문·숫자는 Fjalla One(OFL, @fontsource)이고 한글은 시스템 고딕·명조로 떨어집니다. */
+/* 피킹 태블릿 글꼴. 영문·숫자는 Fjalla One, 한글은 Black Han Sans(모두 OFL, @fontsource, 한글은 글자 묶음별 조각을 쓸 때만 받음). */
 @import "@fontsource/fjalla-one/latin-400.css";
 @import "@fontsource/pt-serif/latin-400-italic.css";
+@import "@fontsource/black-han-sans/korean-400.css";
 
 :root {
-  --font-display: "Fjalla One", "Arial Narrow", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-display: "Fjalla One", "Black Han Sans", "Arial Narrow", "Apple SD Gothic Neo", sans-serif;
   --font-body:
-    "Fjalla One", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui,
-    sans-serif;
-  --font-serif: "PT Serif", "AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", georgia, serif;
+    "Fjalla One", "Black Han Sans", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-serif: "PT Serif", "Black Han Sans", "AppleMyungjo", georgia, serif;
 }
 
-/* Fjalla One은 굵기가 하나뿐이라 가짜 굵게(번져 보임)를 막음. 한글 시스템 글꼴은 진짜 굵은 글꼴이 있음 */
+/* Fjalla One·Black Han Sans는 굵기가 하나뿐이라 가짜 굵게(번져 보임)를 막음 */
 html {
   font-synthesis-weight: none;
 }

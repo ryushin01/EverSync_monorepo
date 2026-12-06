@@ -113,12 +113,15 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 | Barlow Condensed(제목·버튼 글꼴)            | SIL OFL 1.1 | Jeremy Tribby, `@fontsource/barlow-condensed`                 |
 | PT Serif Italic(부제 글꼴)                  | SIL OFL 1.1 | ParaType, `@fontsource/pt-serif`                              |
 | Fjalla One(피킹 태블릿 영문·숫자)           | SIL OFL 1.1 | Sorkin Type, `@fontsource/fjalla-one`                         |
-| Archivo Narrow(어드민 영문·숫자)            | SIL OFL 1.1 | Omnibus-Type, `@fontsource/archivo-narrow`                    |
+| Roboto Condensed(어드민 영문·숫자)          | SIL OFL 1.1 | Christian Robertson, `@fontsource/roboto-condensed`           |
+| Gowun Dodum(점주 앱 한글)                   | SIL OFL 1.1 | Yanghee Ryu, `@fontsource/gowun-dodum`                        |
+| Black Han Sans(피킹 태블릿 한글)            | SIL OFL 1.1 | Zess Type, `@fontsource/black-han-sans`                       |
+| Nanum Gothic(어드민 한글)                   | SIL OFL 1.1 | NAVER, `@fontsource/nanum-gothic`                             |
 | Lucide 아이콘                               | ISC         | `lucide-react`, `lucide-react-native`                         |
 | EverSync 로고(무한대 표시)·파비콘·OG 이미지 | 직접 제작   | `libs/ui/src/brand/logo.svg`에서 크기별 이미지를 만듦         |
 | 디자인 레퍼런스                             | 사용 허락   | The Last Reviews — Amnistie internationale Canada francophone |
 
-한글은 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등)로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
+한글은 허브가 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등), 점주 앱이 Gowun Dodum, 피킹 태블릿이 Black Han Sans, 어드민이 Nanum Gothic으로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
 
 ## 문서
 

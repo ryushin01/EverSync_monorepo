@@ -32,11 +32,11 @@ async function expectRenderedOffline(page: Page) {
   expect(text.trim().length).toBeGreaterThan(40);
   // 번들에 든 글꼴이 실제로 쓰임
   await page.evaluate(() => document.fonts.ready);
-  // (앱마다 영문 글꼴이 다름: 허브·점주 Barlow Condensed, 피킹 Fjalla One, 어드민 Archivo Narrow)
+  // (앱마다 영문 글꼴이 다름: 허브·점주 Barlow Condensed, 피킹 Fjalla One, 어드민 Roboto Condensed)
   const latin = /\/picking\//.test(page.url())
     ? "Fjalla One"
     : /\/admin\//.test(page.url())
-      ? "Archivo Narrow"
+      ? "Roboto Condensed"
       : "Barlow Condensed";
   expect(await page.evaluate((family) => document.fonts.check(`400 32px "${family}"`), latin)).toBe(
     true,

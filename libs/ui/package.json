@@ -10,6 +10,7 @@
     "./brand": "./src/brand/index.ts",
     "./vite": "./src/brand/vite-plugin.ts",
     "./fonts.css": "./src/fonts.css",
+    "./fonts-owner.css": "./src/fonts-owner.css",
     "./fonts-picking.css": "./src/fonts-picking.css",
     "./fonts-admin.css": "./src/fonts-admin.css"
   },
@@ -21,10 +22,13 @@
     "@emotion/react": "^11.14.0",
     "@eversync/data": "workspace:*",
     "@eversync/domain": "workspace:*",
-    "@fontsource/archivo-narrow": "^5.3.0",
     "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/black-han-sans": "^5.3.0",
     "@fontsource/fjalla-one": "^5.3.0",
+    "@fontsource/gowun-dodum": "^5.3.0",
+    "@fontsource/nanum-gothic": "^5.3.0",
     "@fontsource/pt-serif": "^5.3.0",
+    "@fontsource/roboto-condensed": "^5.3.0",
     "lucide-react": "^1.77.0"
   },
   "peerDependencies": {
