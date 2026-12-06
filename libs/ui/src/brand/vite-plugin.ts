@@ -197,7 +197,12 @@ export function eversyncFontPreload(fonts: readonly string[]): Plugin {
       base = config.base;
     },
     transformIndexHtml(_html, ctx) {
-      const files = Object.keys(ctx.bundle ?? {}).filter((file) => file.endsWith(".woff2"));
+      // woff2를 먼저 찾고, 없으면 woff(눈누 글꼴처럼 woff2가 없는 원본 파일)
+      const all = Object.keys(ctx.bundle ?? {});
+      const files = [
+        ...all.filter((file) => file.endsWith(".woff2")),
+        ...all.filter((file) => file.endsWith(".woff")),
+      ];
       return fonts.flatMap((font): HtmlTagDescriptor[] => {
         const file = files.find((name) => name.split("/").pop()?.startsWith(`${font}-`));
         if (!file) return [];
@@ -208,7 +213,7 @@ export function eversyncFontPreload(fonts: readonly string[]): Plugin {
               rel: "preload",
               href: `${base}${file}`,
               as: "font",
-              type: "font/woff2",
+              type: file.endsWith(".woff2") ? "font/woff2" : "font/woff",
               crossorigin: true,
             },
             injectTo: "head",

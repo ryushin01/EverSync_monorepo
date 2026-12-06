@@ -16,10 +16,10 @@ export default defineConfig({
     react({ jsxImportSource: "@emotion/react" }),
     eversyncBrand("picking"),
     eversyncSecurityMeta(),
-    // 첫 화면 글꼴(본문 400·제목 600·강조 이탤릭)을 미리 받아 글꼴 교체로 LCP가 밀리지 않게 함
+    // 첫 화면 글꼴(영문·숫자 Fjalla One·강조 이탤릭)을 미리 받아 글꼴 교체로 LCP가 밀리지 않게 함
     eversyncFontPreload([
-      "barlow-condensed-latin-400-normal",
-      "barlow-condensed-latin-600-normal",
+      "fjalla-one-latin-400-normal",
+      "KBO-Dia-Gothic_medium",
       "pt-serif-latin-400-italic",
     ]),
   ],
