@@ -37,7 +37,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         uses: pnpm/action-setup@v4
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -71,7 +71,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         uses: pnpm/action-setup@v4
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -124,7 +124,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         uses: pnpm/action-setup@v4
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -164,7 +164,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         uses: pnpm/action-setup@v4
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
