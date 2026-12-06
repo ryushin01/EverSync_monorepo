@@ -51,6 +51,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       ? [{ name, summary: JSON.parse(readFileSync(file, "utf8")).total }]
       : [];
   });
+  if (rows.length === 0 && process.env.GITHUB_ACTIONS) {
+    // Nx가 바뀐 파일에 영향받는 프로젝트만 테스트하므로, 설정·문서만 바뀐 PR에서는 커버리지 파일이 없을 수 있습니다.
+    console.log("영향받는 프로젝트가 없어 커버리지 표를 건너뜁니다.");
+    process.exit(0);
+  }
   if (rows.length === 0) {
     console.error("coverage-summary.json이 없습니다. 먼저 pnpm test를 실행하세요.");
     process.exit(1);
