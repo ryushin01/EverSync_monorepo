@@ -1,7 +1,7 @@
 # EverSync(에버싱크) - 발주에서 정산까지
 
 [![CI](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.4.5-00a6ed)
+![version](https://img.shields.io/badge/version-1.4.6-00a6ed)
 
 식당이 내일 팔 메뉴 수를 넣으면 레시피로 필요한 식자재 양을 계산하고, 영업일까지 유통기한이 남은 재고를 뺀 만큼 발주합니다. 그 발주가 **창고 피킹 → 출고 → 납품 검수 → 정산**까지 끊기지 않고 이어지는, 점주·창고·유통사를 하나로 잇는 서비스입니다.
 

@@ -2,6 +2,10 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.4.6 - 2026-12-07
+
+- 수정: 앱 코드가 바뀌지 않은 PR(설정·문서만 바뀜)에서 CI의 "커버리지 표" 단계가 `coverage-summary.json이 없습니다`로 실패하던 문제. Nx가 영향받는 프로젝트만 테스트해 커버리지 파일이 없으면, CI에서는 안내만 출력하고 성공으로 끝냄(로컬은 기존대로 실패)
+
 ## 1.4.5 - 2026-12-06
 
 ### 변경
