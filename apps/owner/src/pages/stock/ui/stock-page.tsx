@@ -1,5 +1,5 @@
 import { ingredientOf } from "@eversync/data";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import {
   expiryLabel,
   expiryStatus,
@@ -7,7 +7,6 @@ import {
   localToday,
   sortByExpiry,
 } from "@eversync/domain";
-import { useState } from "react";
 import { Text, View } from "react-native";
 
 import { STORE_ID } from "../../../shared/model";
@@ -24,17 +23,14 @@ import {
 
 export function StockPage() {
   const state = useAppState();
-  const store = useAppStore();
-  const [message, setMessage] = useState("");
+  const { notice, run } = useDispatchNotice();
   const today = localToday();
   const lots = sortByExpiry(state.storeStock[STORE_ID] ?? []);
   const expired = lots.filter((lot) => expiryStatus(lot.expiresOn, today) === "expired");
   const usable = lots.filter((lot) => expiryStatus(lot.expiresOn, today) !== "expired");
 
-  const discard = (lotId: string, name: string) => {
-    const result = store.dispatch({ type: "discardStock", storeId: STORE_ID, lotId });
-    setMessage(result.ok ? `${name} 묶음을 폐기했습니다.` : result.message);
-  };
+  const discard = (lotId: string, name: string) =>
+    run({ type: "discardStock", storeId: STORE_ID, lotId }, `${name} 묶음을 폐기했습니다.`);
 
   const row = (lot: (typeof lots)[number]) => {
     const ingredient = ingredientOf(state, lot.ingredientId);
@@ -68,7 +64,7 @@ export function StockPage() {
         title="Stock"
         lead="유통기한이 지난 재고는 발주 계산에서 빠집니다."
       />
-      <Announce message={message} />
+      <Announce message={notice.text} tone={notice.tone} />
       {expired.length > 0 ? (
         <>
           <SectionTitle>유통기한 지남 · {expired.length}묶음</SectionTitle>

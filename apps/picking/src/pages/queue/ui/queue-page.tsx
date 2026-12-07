@@ -1,4 +1,5 @@
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { byServiceDate, orderPacks, storeName } from "@eversync/data";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import { formatShortDate, localToday, summarizePicking, type Order } from "@eversync/domain";
 import {
   Button,
@@ -12,9 +13,7 @@ import {
   usePageTitle,
 } from "@eversync/ui";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { type ReactNode, useState } from "react";
-
-import { byServiceDate, orderPacks, storeName } from "@eversync/data";
+import type { ReactNode } from "react";
 
 function Section({
   id,
@@ -46,12 +45,8 @@ function Section({
 export function QueuePage() {
   usePageTitle("피킹 대기열", "피킹 태블릿");
   const state = useAppState();
-  const store = useAppStore();
   const navigate = useNavigate();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run, fail, store } = useDispatchNotice();
   const today = localToday();
   const sorted = [...state.orders].sort(byServiceDate);
   const of = (status: Order["status"]) => sorted.filter((order) => order.status === status);
@@ -60,17 +55,14 @@ export function QueuePage() {
 
   const start = (order: Order) => {
     const result = store.dispatch({ type: "startPicking", orderId: order.id });
-    if (!result.ok) return setMessage({ text: result.message, tone: "error" });
+    if (!result.ok) return fail(result.message);
     void navigate({ to: "/order", search: { id: order.id } });
   };
-  const ship = (order: Order) => {
-    const result = store.dispatch({ type: "ship", orderId: order.id });
-    setMessage(
-      result.ok
-        ? { text: `${storeName(state, order.storeId)} ${order.id}를 출고했습니다.`, tone: "info" }
-        : { text: result.message, tone: "error" },
+  const ship = (order: Order) =>
+    run(
+      { type: "ship", orderId: order.id },
+      `${storeName(state, order.storeId)} ${order.id}를 출고했습니다.`,
     );
-  };
 
   return (
     <div css={{ display: "grid", gap: 48 }}>
@@ -79,7 +71,7 @@ export function QueuePage() {
         title="Picking"
         lead="먼저 만료되는 묶음부터, 창고 동선 순서대로 담습니다."
       />
-      <StatusMessage message={message.text} tone={message.tone} />
+      <StatusMessage message={notice.text} tone={notice.tone} />
 
       <Section id="q-submitted" title="접수된 발주" empty="새로 들어온 발주가 없습니다.">
         {of("submitted").map((order) => (

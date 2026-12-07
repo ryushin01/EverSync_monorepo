@@ -11,7 +11,7 @@ import {
   storeSchema,
   warehouseLotSchema,
 } from "@eversync/domain";
-import { z } from "zod";
+import { z } from "zod/mini";
 
 export const STATE_VERSION = 1;
 
@@ -30,7 +30,7 @@ export const appStateSchema = z.object({
   /** 매장 id → 입력 중인 판매 예정 */
   salesPlans: z.record(z.string(), z.array(salesPlanEntrySchema)),
   /** 번호 발급용 일련번호 */
-  seq: z.number().int().nonnegative(),
+  seq: z.int().check(z.nonnegative()),
 });
 
 export type AppState = z.infer<typeof appStateSchema>;

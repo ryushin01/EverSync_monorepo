@@ -20,5 +20,5 @@ export {
   TableScroll,
   usePageTitle,
 } from "./components/primitives";
-export { DemoBanner, navLink, Shell } from "./components/shell";
+export { DemoBanner, navLink, Shell, useFocusMainOnChange } from "./components/shell";
 export { colors, fonts, motion, space, TOUCH } from "./tokens";

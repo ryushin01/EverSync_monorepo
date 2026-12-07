@@ -56,6 +56,20 @@ test("키보드만으로 피킹을 마칠 수 있다", async ({ page }) => {
   await expect(page.getByRole("main").getByRole("status")).toContainText("피킹을 마쳤습니다");
 });
 
+test("피킹: 덜 담기를 0팩까지 눌러도 키보드 초점이 그 버튼에 남는다", async ({ page }) => {
+  await page.goto("picking/");
+  await page
+    .getByRole("link", { name: /이어서 담기/ })
+    .first()
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: "한끼 판교점" })).toBeVisible();
+  const minus = page.getByRole("button", { name: /한 팩 덜 담기/ }).first();
+  await minus.focus();
+  for (let i = 0; i < 12; i += 1) await page.keyboard.press("Enter");
+  await expect(minus).toBeFocused();
+  await expect(minus).toHaveAttribute("aria-disabled", "true");
+});
+
 test("점주 앱 버튼은 키보드로 누를 수 있다(react-native-web)", async ({ page }) => {
   await page.goto("owner/");
   const plus = page.getByRole("button", { name: "김치찌개 1개 늘리기" });

@@ -58,6 +58,8 @@ export function PickLineControl({ orderId, pick, ingredient, today, editable, on
   const current = pick.pickedPacks ?? pick.packs;
   const amount = ingredient ? formatAmount(pick.packs * ingredient.packSize, ingredient.unit) : "";
   const label = `${pick.location} ${name}`;
+  const canLess = current > 0;
+  const canMore = !done || current < pick.packs;
 
   return (
     <div
@@ -104,8 +106,10 @@ export function PickLineControl({ orderId, pick, ingredient, today, editable, on
             <Button
               css={square}
               aria-label={`${label} 한 팩 덜 담기`}
-              disabled={current <= 0}
-              onClick={() => set(Math.max(0, current - 1))}
+              aria-disabled={!canLess}
+              onClick={() => {
+                if (canLess) set(current - 1);
+              }}
             >
               <Minus aria-hidden="true" />
             </Button>
@@ -118,8 +122,10 @@ export function PickLineControl({ orderId, pick, ingredient, today, editable, on
             <Button
               css={square}
               aria-label={`${label} 한 팩 더 담기`}
-              disabled={done && current >= pick.packs}
-              onClick={() => set(done ? Math.min(pick.packs, current + 1) : pick.packs)}
+              aria-disabled={!canMore}
+              onClick={() => {
+                if (canMore) set(done ? current + 1 : pick.packs);
+              }}
             >
               <Plus aria-hidden="true" />
             </Button>

@@ -2,6 +2,27 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.5.0 - 2026-12-08
+
+### 추가
+
+- 화면 전환: 웹 앱 공통 틀(`Shell`)의 본문을 React 19.3 `<ViewTransition>`으로 감쌈. TanStack Router가 화면 이동을 `startTransition`으로 처리하므로 어드민·피킹에서 화면이 바뀔 때 겹쳐 바뀜(움직임 줄이기 설정이면 끔)
+- 공용 저장소 `createSharedStore`·`startZeroSync`(`@eversync/data`), 안내 훅 `useDispatchNotice`(`@eversync/data/react`), 본문 초점 훅 `useFocusMainOnChange`(`@eversync/ui`), 주문 주소 검증 `orderIdSearchSchema`(`@eversync/domain`)
+
+### 변경
+
+- 경량화: zod를 `zod/mini`(함수형 API, 쓰는 검사만 번들에 들어감)로 바꿈. JS(gzip) 허브 114.1 → 96.8 kB, 점주 164.9 → 146.8 kB, 피킹 142.0 → 124.6 kB, 어드민 144.0 → 126.9 kB. 예산(`.size-limit.json`)은 그대로
+- 공통화: 세 앱에 복사돼 있던 저장소 생성·Zero 연결, 화면 이동 때 본문 초점 옮기기, `?id=` 검증, 화면 여덟 곳의 "dispatch → 안내 문구" 상태를 위 공용 함수로 모음
+- React 19 문법: `use(Context)`, `<Context value>`(`.Provider` 없이), 입력칸(`TextField`·`SelectField`)이 `ref`를 일반 prop으로 받음. 입고 폼의 `useRef` 제거
+- 성능: `formatKRW`가 부를 때마다 `Intl.NumberFormat`을 새로 만들던 것을 한 번만 만듦
+- 버전: 1.4.6~1.4.8에서 루트만 올라가 1.4.5에 머물던 앱·패키지 버전을 모두 1.5.0으로 맞춤
+- 허브·피킹 앱의 쓰지 않는 `zod` 의존성 제거
+
+### 수정
+
+- 피킹: "한 팩 덜 담기"를 0팩까지(또는 "더 담기"를 끝까지) 누르면 버튼이 `disabled`가 되어 키보드 초점이 사라지던 문제. `aria-disabled`로 바꿔 초점이 남음(고치기 전에 실패하는 E2E를 먼저 넣음)
+- 점주 재고: 폐기가 규칙에 막혀도 오류 문구가 성공 색·`role="status"`로 보이던 문제. 실패는 오류 색·`role="alert"`로 알림
+
 ## 1.4.8 - 2026-12-07
 
 - 변경: 어드민 Lighthouse 성능 기준을 0.85에서 0.8로 낮춤(최소 점수 0.75 → 0.70). CI 측정값이 0.72 안팎에서 오르내려 재실행해야 통과하던 문제를 줄임

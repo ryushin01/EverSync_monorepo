@@ -1,11 +1,11 @@
-import { orderStatusSchema } from "@eversync/domain";
+import { orderIdSearchSchema, orderStatusSchema } from "@eversync/domain";
 import {
   createRootRoute,
   createRoute,
   createRouter,
   type RouterHistory,
 } from "@tanstack/react-router";
-import { z } from "zod";
+import { z } from "zod/mini";
 
 import { DashboardPage } from "../pages/dashboard";
 import { InventoryPage } from "../pages/inventory";
@@ -15,9 +15,7 @@ import { SettlementsPage } from "../pages/settlements";
 import { NotFound, RootLayout } from "./layout";
 
 /** 주소의 ?status=는 외부 입력이므로 검증하고, 틀리면 무시 */
-const ordersSearchSchema = z.object({ status: orderStatusSchema.optional().catch(undefined) });
-
-const orderSearchSchema = z.object({ id: z.string().max(40).catch("") });
+const ordersSearchSchema = z.object({ status: z.catch(z.optional(orderStatusSchema), undefined) });
 
 const rootRoute = createRootRoute({ component: RootLayout, notFoundComponent: NotFound });
 const routes = [
@@ -33,7 +31,7 @@ const routes = [
     getParentRoute: () => rootRoute,
     path: "/order",
     component: OrderDetailPage,
-    validateSearch: (search: Record<string, unknown>) => orderSearchSchema.parse(search),
+    validateSearch: (search: Record<string, unknown>) => orderIdSearchSchema.parse(search),
   }),
   createRoute({ getParentRoute: () => rootRoute, path: "/inventory", component: InventoryPage }),
   createRoute({

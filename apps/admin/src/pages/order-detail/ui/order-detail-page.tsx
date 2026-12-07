@@ -1,5 +1,5 @@
 import { ingredientOf, storeName } from "@eversync/data";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import {
   calculateOrderAmount,
   expiryLabel,
@@ -24,18 +24,13 @@ import {
 } from "@eversync/ui";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
 
 const route = getRouteApi("/order");
 
 export function OrderDetailPage() {
   const { id: orderId } = route.useSearch();
   const state = useAppState();
-  const store = useAppStore();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run } = useDispatchNotice();
   const order = state.orders.find((item) => item.id === orderId);
   usePageTitle(order ? `${order.id} 발주` : "발주 없음", "유통사 어드민");
 
@@ -57,10 +52,8 @@ export function OrderDetailPage() {
 
   const today = localToday();
   const amount = calculateOrderAmount(order, state.ingredients);
-  const act = (type: "cancelOrder" | "receive", done: string) => {
-    const result = store.dispatch({ type, orderId: order.id });
-    setMessage(result.ok ? { text: done, tone: "info" } : { text: result.message, tone: "error" });
-  };
+  const act = (type: "cancelOrder" | "receive", done: string) =>
+    run({ type, orderId: order.id }, done);
 
   return (
     <div css={{ display: "grid", gap: 36 }}>
@@ -90,7 +83,7 @@ export function OrderDetailPage() {
           ) : null}
         </div>
       </PageHeading>
-      <StatusMessage message={message.text} tone={message.tone} />
+      <StatusMessage message={notice.text} tone={notice.tone} />
 
       <TableScroll label="발주 품목 표">
         <table css={dataTable}>

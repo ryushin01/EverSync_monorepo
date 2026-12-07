@@ -1,5 +1,5 @@
 import { ingredientOf } from "@eversync/data";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import {
   calculateOrderAmount,
   formatKRW,
@@ -9,7 +9,6 @@ import {
   STATUS_LABEL,
   statusStep,
 } from "@eversync/domain";
-import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { STORE_ID } from "../../../shared/model";
@@ -50,31 +49,18 @@ function Steps({ order }: { order: Order }) {
 
 export function OrdersPage() {
   const state = useAppState();
-  const store = useAppStore();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run } = useDispatchNotice();
   const orders = state.orders.filter((order) => order.storeId === STORE_ID);
   const active = orders.filter((order) => !["settled", "cancelled"].includes(order.status));
   const done = orders.filter((order) => ["settled", "cancelled"].includes(order.status));
 
-  const receive = (order: Order) => {
-    const result = store.dispatch({ type: "receive", orderId: order.id });
-    setMessage(
-      result.ok
-        ? { text: `${order.id} 납품을 받았습니다. 매장 재고에 들어갔습니다.`, tone: "info" }
-        : { text: result.message, tone: "error" },
+  const receive = (order: Order) =>
+    run(
+      { type: "receive", orderId: order.id },
+      `${order.id} 납품을 받았습니다. 매장 재고에 들어갔습니다.`,
     );
-  };
-  const cancel = (order: Order) => {
-    const result = store.dispatch({ type: "cancelOrder", orderId: order.id });
-    setMessage(
-      result.ok
-        ? { text: `${order.id} 발주를 취소했습니다.`, tone: "info" }
-        : { text: result.message, tone: "error" },
-    );
-  };
+  const cancel = (order: Order) =>
+    run({ type: "cancelOrder", orderId: order.id }, `${order.id} 발주를 취소했습니다.`);
 
   const row = (order: Order) => {
     const amount = calculateOrderAmount(order, state.ingredients);
@@ -124,7 +110,7 @@ export function OrdersPage() {
         title="Orders"
         lead="창고가 담아 보낸 것만 받고, 받은 만큼만 정산됩니다."
       />
-      <Announce message={message.text} tone={message.tone} />
+      <Announce message={notice.text} tone={notice.tone} />
       <SectionTitle>진행 중 · {active.length}건</SectionTitle>
       {active.length === 0 ? (
         <Text style={text.muted}>진행 중인 발주가 없습니다.</Text>

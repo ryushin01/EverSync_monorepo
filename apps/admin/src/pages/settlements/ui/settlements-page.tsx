@@ -1,6 +1,6 @@
 import { css } from "@emotion/react";
 import { storeName } from "@eversync/data";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import {
   draftSettlement,
   formatDateTime,
@@ -19,36 +19,21 @@ import {
   TableScroll,
   usePageTitle,
 } from "@eversync/ui";
-import { useState } from "react";
-
 import { OrderTable } from "../../../widgets/order-table";
 
 export function SettlementsPage() {
   usePageTitle("정산", "유통사 어드민");
   const state = useAppState();
-  const store = useAppStore();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run } = useDispatchNotice();
   const groups = [...groupUnsettledByStore(state.orders)];
 
-  const issue = (storeId: string, orderIds: string[]) => {
-    const result = store.dispatch({ type: "issueSettlement", storeId, orderIds });
-    setMessage(
-      result.ok
-        ? { text: `${storeName(state, storeId)} 정산서를 발행했습니다.`, tone: "info" }
-        : { text: result.message, tone: "error" },
+  const issue = (storeId: string, orderIds: string[]) =>
+    run(
+      { type: "issueSettlement", storeId, orderIds },
+      `${storeName(state, storeId)} 정산서를 발행했습니다.`,
     );
-  };
-  const paid = (settlementId: string) => {
-    const result = store.dispatch({ type: "markPaid", settlementId });
-    setMessage(
-      result.ok
-        ? { text: `${settlementId} 입금을 확인했습니다.`, tone: "info" }
-        : { text: result.message, tone: "error" },
-    );
-  };
+  const paid = (settlementId: string) =>
+    run({ type: "markPaid", settlementId }, `${settlementId} 입금을 확인했습니다.`);
 
   return (
     <div css={{ display: "grid", gap: 48 }}>
@@ -58,7 +43,7 @@ export function SettlementsPage() {
         lead="실제로 담아 보낸 양만 청구합니다. 면세 식자재에는 부가세가 붙지 않습니다."
         size="md"
       />
-      <StatusMessage message={message.text} tone={message.tone} />
+      <StatusMessage message={notice.text} tone={notice.tone} />
 
       <section aria-labelledby="unsettled-title" css={{ display: "grid", gap: 24 }}>
         <h2 id="unsettled-title" css={eyebrow}>

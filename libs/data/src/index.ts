@@ -1,3 +1,9 @@
+export {
+  createSharedStore,
+  DEFAULT_ZERO_SERVER,
+  type SharedStoreOptions,
+  startZeroSync,
+} from "./app-store";
 export { type Action, DomainError, reduce, type ReduceContext } from "./reducer";
 export { createDemoState } from "./seed";
 export { type AppState, appStateSchema, createEmptyState, STATE_VERSION } from "./state";
