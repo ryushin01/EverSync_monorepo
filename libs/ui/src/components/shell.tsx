@@ -164,15 +164,18 @@ export function Shell({ code, label, hubHref, demo, nav, width = 680, children }
           outline: none;
         `}
       >
+        {/* 화면 이동이 startTransition으로 처리되므로 본문이 겹쳐 바뀜(움직임 줄이기면 CSS에서 끔) */}
         <ViewTransition>{children}</ViewTransition>
       </main>
     </>
   );
 }
 
+/** 화면 경로가 바뀌면 본문으로 초점을 옮김(키보드·스크린 리더 사용자가 새 화면 처음부터 읽도록) */
 export function useFocusMainOnChange(key: string) {
   const first = useRef(true);
   useEffect(() => {
+    // 처음 열 때는 초점을 빼앗지 않음
     if (first.current) {
       first.current = false;
       return;
