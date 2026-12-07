@@ -1,10 +1,11 @@
 import type { Unit } from "./schema";
 
 const numberFormat = new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 2 });
+const wonFormat = new Intl.NumberFormat("ko-KR");
 
 /** 12,300원 */
 export function formatKRW(amount: number): string {
-  return `${new Intl.NumberFormat("ko-KR").format(Math.round(amount))}원`;
+  return `${wonFormat.format(Math.round(amount))}원`;
 }
 
 /**

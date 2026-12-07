@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
 import { useAppStore } from "@eversync/data/react";
 import { RotateCcw } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState, ViewTransition } from "react";
 
 import { colors, fonts, TOUCH } from "../tokens";
 import { Logo } from "./logo";
@@ -164,10 +164,21 @@ export function Shell({ code, label, hubHref, demo, nav, width = 680, children }
           outline: none;
         `}
       >
-        {children}
+        <ViewTransition>{children}</ViewTransition>
       </main>
     </>
   );
+}
+
+export function useFocusMainOnChange(key: string) {
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    document.getElementById("main")?.focus();
+  }, [key]);
 }
 
 const navLink = css`

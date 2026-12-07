@@ -1,24 +1,18 @@
-import { buttonStyle, navLink, PageHeading, Shell, usePageTitle } from "@eversync/ui";
+import {
+  buttonStyle,
+  navLink,
+  PageHeading,
+  Shell,
+  useFocusMainOnChange,
+  usePageTitle,
+} from "@eversync/ui";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
 
 import { DEMO, ROUTES } from "../shared/config";
 
-/** 화면을 옮기면 본문으로 초점을 옮겨 낭독기가 새 화면을 읽게 함(첫 화면 제외) */
-function useFocusMainOnNavigate() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const first = useRef(true);
-  useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    document.getElementById("main")?.focus();
-  }, [pathname]);
-}
-
 export function RootLayout() {
-  useFocusMainOnNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  useFocusMainOnChange(pathname);
   return (
     <Shell
       code="Picking"

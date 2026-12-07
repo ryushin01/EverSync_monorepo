@@ -1,4 +1,4 @@
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import {
   addDays,
   formatAmount,
@@ -41,12 +41,8 @@ export function parseQuantity(raw: string): { value: number; error: string | nul
 
 export function PlanPage() {
   const state = useAppState();
-  const store = useAppStore();
   const navigate = useNavigate();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run, clear, store } = useDispatchNotice();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const today = localToday();
   const serviceDate = addDays(today, 1);
@@ -60,7 +56,7 @@ export function PlanPage() {
       quantity: menu.id === menuId ? quantity : quantityOf(menu.id),
     }));
     store.dispatch({ type: "savePlan", storeId: STORE_ID, entries });
-    setMessage({ text: "", tone: "info" });
+    clear();
   };
 
   const plan = planOrder({
@@ -73,14 +69,11 @@ export function PlanPage() {
   const lines = toOrderLines(plan);
   const servings = saved.reduce((sum, entry) => sum + entry.quantity, 0);
 
-  const submit = () => {
-    const result = store.dispatch({ type: "placeOrder", storeId: STORE_ID, serviceDate, lines });
-    if (!result.ok) return setMessage({ text: result.message, tone: "error" });
-    setMessage({
-      text: `발주 ${store.getState().orders[0]?.id ?? ""}를 넣었습니다. 창고 피킹을 기다립니다.`,
-      tone: "info",
-    });
-  };
+  const submit = () =>
+    run(
+      { type: "placeOrder", storeId: STORE_ID, serviceDate, lines },
+      () => `발주 ${store.getState().orders[0]?.id ?? ""}를 넣었습니다. 창고 피킹을 기다립니다.`,
+    );
 
   return (
     <View>
@@ -193,7 +186,7 @@ export function PlanPage() {
       </View>
       <View style={styles.actions}>
         <Button label="발주 넣기" variant="solid" disabled={lines.length === 0} onPress={submit} />
-        {message.text && message.tone === "info" ? (
+        {notice.text && notice.tone === "info" ? (
           <Button label="주문 보기" onPress={() => void navigate({ to: "/orders" })} />
         ) : null}
       </View>
@@ -204,7 +197,7 @@ export function PlanPage() {
             : "지금 재고로 충분해 발주할 것이 없습니다."}
         </Text>
       ) : null}
-      <Announce message={message.text} tone={message.tone} />
+      <Announce message={notice.text} tone={notice.tone} />
     </View>
   );
 }

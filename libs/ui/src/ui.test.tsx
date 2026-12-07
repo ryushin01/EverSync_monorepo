@@ -1,5 +1,5 @@
 import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
-import { AppStoreProvider } from "@eversync/data/react";
+import { AppStoreProvider, useDispatchNotice } from "@eversync/data/react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
@@ -8,7 +8,8 @@ import { logoImage, logoSrcSet, logoWidthFor } from "./brand";
 import { eversyncBrand, eversyncFontPreload } from "./brand/vite-plugin";
 import { TextField } from "./components/field";
 import { Logo } from "./components/logo";
-import { Shell } from "./components/shell";
+import { StatusMessage } from "./components/primitives";
+import { Shell, useFocusMainOnChange } from "./components/shell";
 
 describe("로고", () => {
   it("brand 폴더의 이미지(여러 크기)를 쓰고 비율을 지킨다", () => {
@@ -181,5 +182,58 @@ describe("Shell과 데모 안내", () => {
       </AppStoreProvider>,
     );
     expect(screen.queryByRole("region", { name: "데모 안내" })).toBeNull();
+  });
+});
+
+describe("dispatch 안내(useDispatchNotice)", () => {
+  function Discard() {
+    const { notice, run } = useDispatchNotice();
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() =>
+            run({ type: "discardStock", storeId: "seongsu", lotId: "없는 묶음" }, "폐기했습니다.")
+          }
+        >
+          폐기
+        </button>
+        <StatusMessage message={notice.text} tone={notice.tone} />
+      </>
+    );
+  }
+
+  it("규칙에 어긋나면 성공 안내가 아니라 오류(alert)로 알린다", async () => {
+    const store = createAppStore({
+      storage: createMemoryStorage(),
+      storageKey: "t",
+      createInitial: createDemoState,
+    });
+    render(
+      <AppStoreProvider store={store}>
+        <Discard />
+      </AppStoreProvider>,
+    );
+    await userEvent.setup().click(screen.getByRole("button", { name: "폐기" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("재고를 찾을 수 없습니다");
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+});
+
+describe("useFocusMainOnChange", () => {
+  function Page({ path }: { path: string }) {
+    useFocusMainOnChange(path);
+    return (
+      <main id="main" tabIndex={-1}>
+        {path}
+      </main>
+    );
+  }
+
+  it("첫 화면에서는 초점을 옮기지 않고, 화면이 바뀌면 본문으로 옮긴다", () => {
+    const { rerender } = render(<Page path="/" />);
+    expect(screen.getByRole("main")).not.toHaveFocus();
+    rerender(<Page path="/orders" />);
+    expect(screen.getByRole("main")).toHaveFocus();
   });
 });

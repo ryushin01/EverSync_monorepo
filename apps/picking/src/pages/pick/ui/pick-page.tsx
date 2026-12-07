@@ -1,5 +1,6 @@
 import { css } from "@emotion/react";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { ingredientOf, storeName } from "@eversync/data";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import { formatShortDate, localToday, STATUS_LABEL, summarizePicking } from "@eversync/domain";
 import {
   Button,
@@ -16,9 +17,7 @@ import {
 } from "@eversync/ui";
 import { getRouteApi, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import { useState } from "react";
 
-import { ingredientOf, storeName } from "@eversync/data";
 import { PickLineControl } from "./pick-line-control";
 
 const route = getRouteApi("/order");
@@ -26,11 +25,7 @@ const route = getRouteApi("/order");
 export function PickPage() {
   const { id: orderId } = route.useSearch();
   const state = useAppState();
-  const store = useAppStore();
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
+  const { notice, run, fail } = useDispatchNotice();
   const today = localToday();
   const order = state.orders.find((item) => item.id === orderId);
   usePageTitle(order ? `${order.id} 피킹` : "주문 없음", "피킹 태블릿");
@@ -56,25 +51,16 @@ export function PickPage() {
     summary.requestedPacks === 0
       ? 0
       : Math.round((summary.pickedPacks / summary.requestedPacks) * 100);
-  const report = (ok: boolean, text: string, fail: string) =>
-    setMessage(ok ? { text, tone: "info" } : { text: fail, tone: "error" });
-
-  const complete = () => {
-    const result = store.dispatch({ type: "completePicking", orderId: order.id });
-    report(
-      result.ok,
+  const complete = () =>
+    run(
+      { type: "completePicking", orderId: order.id },
       "피킹을 마쳤습니다. 담은 만큼 창고 재고에서 뺐습니다.",
-      result.ok ? "" : result.message,
     );
-  };
-  const ship = () => {
-    const result = store.dispatch({ type: "ship", orderId: order.id });
-    report(
-      result.ok,
+  const ship = () =>
+    run(
+      { type: "ship", orderId: order.id },
       `${storeName(state, order.storeId)} 주문을 출고했습니다.`,
-      result.ok ? "" : result.message,
     );
-  };
 
   return (
     <div css={{ display: "grid", gap: 32 }}>
@@ -114,7 +100,7 @@ export function PickPage() {
                   ingredient={ingredientOf(state, pick.ingredientId)}
                   today={today}
                   editable={order.status === "picking"}
-                  onError={(text) => setMessage({ text, tone: "error" })}
+                  onError={fail}
                 />
               </li>
             ))}
@@ -202,7 +188,7 @@ export function PickPage() {
               {STATUS_LABEL[order.status]} 상태라 고칠 수 없습니다.
             </p>
           ) : null}
-          <StatusMessage message={message.text} tone={message.tone} />
+          <StatusMessage message={notice.text} tone={notice.tone} />
         </aside>
       </div>
     </div>

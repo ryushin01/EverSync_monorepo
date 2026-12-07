@@ -1,5 +1,5 @@
 import { css } from "@emotion/react";
-import { type InputHTMLAttributes, type SelectHTMLAttributes, useId } from "react";
+import { type ComponentProps, useId } from "react";
 
 import { colors, TOUCH } from "../tokens";
 import { eyebrow } from "./primitives";
@@ -71,7 +71,7 @@ export function TextField({
   hint,
   type = "text",
   ...props
-}: BaseFieldProps & InputHTMLAttributes<HTMLInputElement>) {
+}: BaseFieldProps & ComponentProps<"input">) {
   const ids = useFieldIds(error, hint);
   return (
     <div css={wrap}>
@@ -97,7 +97,7 @@ export function SelectField({
   hint,
   children,
   ...props
-}: BaseFieldProps & SelectHTMLAttributes<HTMLSelectElement>) {
+}: BaseFieldProps & ComponentProps<"select">) {
   const ids = useFieldIds(error, hint);
   return (
     <div css={wrap}>

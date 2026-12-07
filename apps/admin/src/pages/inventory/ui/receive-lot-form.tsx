@@ -1,8 +1,8 @@
 import { css } from "@emotion/react";
-import { useAppState, useAppStore } from "@eversync/data/react";
+import { useAppState, useDispatchNotice } from "@eversync/data/react";
 import { addDays, localToday } from "@eversync/domain";
 import { Button, card, eyebrow, SelectField, StatusMessage, TextField } from "@eversync/ui";
-import { type FormEvent, useRef, useState } from "react";
+import { type FormEvent, useState } from "react";
 
 import { type ReceiveLotField, receiveLotFormSchema } from "../model/schema";
 
@@ -11,13 +11,8 @@ const FIELDS: ReceiveLotField[] = ["ingredientId", "packs", "expiresOn", "locati
 /** 창고 입고 등록. 오류는 칸마다 연결하고 첫 오류 칸으로 초점을 옮김 */
 export function ReceiveLotForm() {
   const state = useAppState();
-  const store = useAppStore();
-  const formRef = useRef<HTMLFormElement>(null);
+  const { notice, run, clear } = useDispatchNotice();
   const [errors, setErrors] = useState<Partial<Record<ReceiveLotField, string>>>({});
-  const [message, setMessage] = useState<{ text: string; tone: "info" | "error" }>({
-    text: "",
-    tone: "info",
-  });
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -33,28 +28,22 @@ export function ReceiveLotForm() {
         if (key && !next[key]) next[key] = issue.message;
       }
       setErrors(next);
-      setMessage({ text: "", tone: "info" });
+      clear();
       const first = FIELDS.find((field) => next[field]);
       if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
     setErrors({});
-    const result = store.dispatch({ type: "receiveWarehouseLot", ...parsed.data });
-    if (!result.ok) {
-      setMessage({ text: result.message, tone: "error" });
-      return;
-    }
     const name = state.ingredients.find((item) => item.id === parsed.data.ingredientId)?.name ?? "";
-    setMessage({
-      text: `${name} ${parsed.data.packs}팩을 ${parsed.data.location}에 입고했습니다.`,
-      tone: "info",
-    });
-    formRef.current?.reset();
+    const result = run(
+      { type: "receiveWarehouseLot", ...parsed.data },
+      `${name} ${parsed.data.packs}팩을 ${parsed.data.location}에 입고했습니다.`,
+    );
+    if (result.ok) form.reset();
   };
 
   return (
     <form
-      ref={formRef}
       noValidate
       onSubmit={onSubmit}
       aria-labelledby="receive-title"
@@ -104,7 +93,7 @@ export function ReceiveLotForm() {
       <Button type="submit" variant="solid" css={{ justifySelf: "start" }}>
         입고
       </Button>
-      <StatusMessage message={message.text} tone={message.tone} />
+      <StatusMessage message={notice.text} tone={notice.tone} />
     </form>
   );
 }
