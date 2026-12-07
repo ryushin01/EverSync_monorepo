@@ -42,7 +42,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .nx/cache
@@ -76,7 +76,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -86,7 +86,7 @@ jobs:
       # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
       - if: steps.changes.outputs.code == 'true'
         id: pw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
@@ -129,7 +129,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-visual-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -169,7 +169,7 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-lh-${{ matrix.app }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -179,7 +179,7 @@ jobs:
       # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
       - if: steps.changes.outputs.code == 'true'
         id: pw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
