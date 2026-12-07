@@ -28,7 +28,7 @@ jobs:
     name: Lint · FSD · Format · Typecheck · Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
@@ -63,7 +63,7 @@ jobs:
     name: Build · Size · E2E
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
@@ -116,7 +116,7 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
       options: --ipc=host
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
@@ -156,7 +156,7 @@ jobs:
       matrix:
         app: [hub, owner, picking, admin]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
