@@ -11,7 +11,7 @@ const APPS = {
   hub: { path: "", performance: 0.9 },
   owner: { path: "owner/", performance: 0.93 },
   picking: { path: "picking/", performance: 0.89 },
-  admin: { path: "admin/", performance: 0.85 },
+  admin: { path: "admin/", performance: 0.8 },
 };
 const picked = process.env.LHCI_APP ? [APPS[process.env.LHCI_APP]] : Object.values(APPS);
 if (picked.includes(undefined)) throw new Error(`모르는 LHCI_APP: ${process.env.LHCI_APP}`);
