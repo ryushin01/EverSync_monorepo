@@ -14,7 +14,7 @@ function setup() {
     createInitial: createDemoState,
   });
   const wrapper = ({ children }: { children: ReactNode }) =>
-    createElement(AppStoreProvider, { store }, children);
+    createElement(AppStoreProvider, { store, children });
   return { store, wrapper };
 }
 
