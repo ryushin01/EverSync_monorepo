@@ -17,7 +17,7 @@
 | `ink`                    | `#ece6dc`                         | 본문·제목                     | 16.9:1          |
 | `muted`                  | `#aaa59d`                         | 보조 글자                     | 8.6:1           |
 | `subtle`                 | `#8a867f`                         | 아주 약한 글자(바탕 위에서만) | 5.6:1           |
-| `signal`                 | `#00a6ed`                         | 진행·초점·강조 숫자           | 7.4:1           |
+| `signal`                 | `#87ceeb`                         | 진행·초점·강조 숫자           | 11.6:1          |
 | `warn` / `danger` / `ok` | `#f2a65a` / `#ff7a6b` / `#8fd4a4` | 곧 만료 / 만료·결품 / 완료    | 4.5:1 이상      |
 
 - 글꼴: 제목·버튼·캡션 Barlow Condensed(400·500·600), 부제 PT Serif Italic, 본문 시스템 고딕. 한글 부제는 `font-synthesis: none`으로 가짜 기울임을 막습니다.
@@ -35,7 +35,7 @@
 
 ## 로고
 
-- 파란 무한대 표시(`libs/ui/src/brand/logo.svg`, 32×32 viewBox, 짙은 둥근 사각형 `#111214` 위 `#00a6ed`). 직접 만든 SVG입니다.
-- 파일: `logo-160/320/640.webp`(웹 `srcset`), `logo-640.png`(네이티브), `favicon.ico`(16·32·48, PNG를 묶은 ICO), `icon-512.png`·`apple-touch-icon.png`(모서리를 로고 바탕색 `#111214`로 꽉 채움), `og-image.png`(1200×630, 사이트 바탕 위 로고 + EverSync + 한 줄 소개, 위의 짧은 줄은 프라이머리 `#00a6ed`).
+- 하늘색 무한대 표시(`libs/ui/src/brand/logo.svg`, 32×32 viewBox, 네이비 둥근 사각형 `#1e3a5f` 위 `#87ceeb`). 직접 만든 SVG입니다.
+- 파일: `logo-160/320/640.webp`(웹 `srcset`), `logo-640.png`(네이티브), `favicon.ico`(16·32·48, PNG를 묶은 ICO), `icon-512.png`·`apple-touch-icon.png`(모서리를 로고 바탕색 `#1e3a5f`로 꽉 채움), `og-image.png`(1200×630, 사이트 바탕 위 로고 + EverSync + 한 줄 소개, 위의 짧은 줄은 프라이머리 `#87ceeb`).
 - 다시 만들 때: `logo.svg`를 sharp로 크기별 래스터로 바꾸고(ICO는 16·32·48 PNG를 묶음), OG는 Playwright로 HTML을 찍어 만듭니다(제목 Barlow Condensed 600, 소개 명조). 같은 이름으로 바꾸면 웹·점주 앱·파비콘·OG가 모두 따라 바뀝니다.
 - 대체 텍스트는 "EverSync". 머리글처럼 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)으로 둡니다.

@@ -15,7 +15,7 @@ body,
 }
 
 :focus-visible {
-  outline: 2px solid #00a6ed;
+  outline: 2px solid #87ceeb;
   outline-offset: 3px;
 }
 
@@ -61,8 +61,8 @@ body,
 }
 
 .rn-btn:hover {
-  background: #00a6ed;
-  border-color: #00a6ed;
+  background: #87ceeb;
+  border-color: #87ceeb;
   color: #050608;
 }
 
@@ -128,5 +128,5 @@ body,
 }
 
 .rn-tab[aria-selected="true"] span {
-  border-bottom-color: #00a6ed;
+  border-bottom-color: #87ceeb;
 }
