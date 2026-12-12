@@ -51,7 +51,7 @@ writeFileSync(
       p { margin: 0; color: #aaa59d; }
       a { justify-self: center; padding: 10px 22px; border: 1px solid rgba(236, 230, 220, 0.68); color: #ece6dc; text-decoration: none; }
       a:hover { background: #ece6dc; color: #050608; }
-      a:focus-visible { outline: 2px solid #00a6ed; outline-offset: 3px; }
+      a:focus-visible { outline: 2px solid #87ceeb; outline-offset: 3px; }
     </style>
   </head>
   <body>
