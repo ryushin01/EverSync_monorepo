@@ -18,9 +18,9 @@
 - [오프라인 동작](#오프라인-동작)
 - [기술 스택](#기술-스택)
 - [실행 방법](#실행-방법)
+- [문서](#문서)
 - [디자인](#디자인)
 - [서드파티 고지](#서드파티-고지)
-- [문서](#문서)
 
 ## 핵심 화면
 
@@ -102,6 +102,20 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 - 사이트 경로는 기본 도메인 루트 `/`(Cloudflare Pages)입니다. 하위 경로에 올릴 때는 `VITE_SITE_BASE=/경로/ pnpm build`.
 - `VITE_DEMO=0 pnpm build`로 빌드하면 데모 안내·둘러보기 버튼 없이 카탈로그만 있는 빈 상태로 시작합니다.
 
+## 문서
+
+- [AGENTS.md](AGENTS.md): 작업 규칙·명령
+- [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
+- [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
+- [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
+- [docs/design.md](docs/design.md): 디자인 토큰과 접근성
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): 개발 준비·명령·규칙 요약
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare Pages 배포·되돌리기
+- [docs/RUNBOOK.md](docs/RUNBOOK.md): 운영 매뉴얼
+- [docs/adr/](docs/adr/): 주요 결정 기록
+- [ROADMAP.md](ROADMAP.md) · [SECURITY.md](SECURITY.md)
+- [CHANGELOG.md](CHANGELOG.md): 버전 기록
+
 ## 디자인
 
 [The Last Reviews](https://thelastreviews-amnistie.com/en/)(Amnistie internationale Canada francophone)의 구도·타이포·여백·인터랙션·색감을 사용 허락을 받아 따랐습니다. 거의 검은 바탕과 크림색 글자, 압축된 대문자 큰 제목과 세리프 이탤릭 부제, 외곽선 대문자 버튼, 가는 구분선 목록, 차례로 떠오르는 등장 연출을 세 화면 축에 맞게 다시 구현했습니다. 그 사이트의 글꼴 파일·사진은 쓰지 않았습니다. 자세한 토큰은 [docs/design.md](docs/design.md).
@@ -122,17 +136,3 @@ pnpm check        # CI와 같은 검사: lint · FSD · 서식 · 타입 · 단�
 | 디자인 레퍼런스                             | 사용 허락   | The Last Reviews — Amnistie internationale Canada francophone |
 
 한글은 허브가 시스템 글꼴(Apple SD Gothic Neo, Noto Sans KR 등), 점주 앱이 Gowun Dodum, 피킹 태블릿이 Black Han Sans, 어드민이 Nanum Gothic으로 보입니다. 공유 미리보기(OG·트위터 카드)는 1200×630 `og-image.png`(EverSync 로고 + EverSync + 한 줄 소개)를 씁니다.
-
-## 문서
-
-- [AGENTS.md](AGENTS.md): 작업 규칙·명령
-- [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
-- [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
-- [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
-- [docs/design.md](docs/design.md): 디자인 토큰과 접근성
-- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): 개발 준비·명령·규칙 요약
-- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare Pages 배포·되돌리기
-- [docs/RUNBOOK.md](docs/RUNBOOK.md): 운영 매뉴얼
-- [docs/adr/](docs/adr/): 주요 결정 기록
-- [ROADMAP.md](ROADMAP.md) · [SECURITY.md](SECURITY.md)
-- [CHANGELOG.md](CHANGELOG.md): 버전 기록
