@@ -7,7 +7,7 @@
 
 **[데모 바로 보기](https://eversync-ryushin01.pages.dev/)** · 첫 화면에서 **점주로 둘러보기**, **피커로 둘러보기**, **유통사로 둘러보기**를 누르면 됩니다.
 
-> **프로젝트 상태:** v1.0.0 포트폴리오 프로젝트입니다. 백엔드 없이 브라우저 저장소와 시드 데이터로 동작하며, 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의 데이터입니다.
+> **프로젝트 상태:** 포트폴리오 프로젝트입니다. 백엔드 없이 브라우저 저장소와 시드 데이터로 동작하며, 매장·식자재·주문은 모두 가상의 한식 체인 ‘한끼’의 데이터입니다.
 
 ## 목차
 
@@ -84,7 +84,7 @@
 ```bash
 corepack enable pnpm
 pnpm install
-pnpm dev          # http://localhost:4200/EverSync_monorepo/ (첫 화면, owner/ picking/ admin/ 프록시)
+pnpm dev          # http://localhost:4200/ (첫 화면, owner/ picking/ admin/ 프록시)
 pnpm build        # dist/site
 pnpm preview      # http://localhost:4300/ (배포와 같은 방식으로 띄움)
 pnpm exec playwright install chromium
