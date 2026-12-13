@@ -21,7 +21,7 @@ env:
   # 경로 필터 기준: PR은 대상 브랜치, push는 이전 커밋
   BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
 
-# 경로 필터는 작업마다 첫 단계(scripts/ci-changes.sh)에서 함. 문서만 바뀌면 나머지 단계를 건너뛰고 작업은 통과
+# 경로 필터는 작업마다 첫 단계(scripts/ci-changes.sh)에서 함. 문서만 바뀌면 나머지 단계를 건너뛰고 작업은 통과(check 작업은 서식 검사만 돌림)
 # (작업을 나누어 기다리게 하면 러너 배정이 한 번 더 늘어 느려짐)
 jobs:
   check:
@@ -34,10 +34,9 @@ jobs:
       - id: changes
         run: bash scripts/ci-changes.sh
       # pnpm 버전은 package.json의 packageManager를 따름
-      - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
-      - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+      # 문서만 바뀌어도 서식 검사(Prettier)는 돌리므로 이 작업은 Node와 의존성을 늘 준비함
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: pnpm
@@ -50,14 +49,16 @@ jobs:
             libs/*/node_modules/.vite
           key: nx-check-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
           restore-keys: nx-check-
-      - if: steps.changes.outputs.code == 'true'
-        run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       # Nx affected: 바뀐 프로젝트만 Steiger·타입·Vitest. 커버리지 표는 $GITHUB_STEP_SUMMARY에
       - if: steps.changes.outputs.code == 'true'
         run: pnpm check static
         env:
           NX_BASE: ${{ steps.changes.outputs.base }}
           NX_HEAD: ${{ github.sha }}
+      # 문서만 바뀐 PR은 나머지 검사를 건너뛰되, main의 서식 검사가 깨지지 않게 Prettier만 돌림
+      - if: steps.changes.outputs.code != 'true'
+        run: pnpm format:check
 
   e2e:
     name: Build · Size · E2E
