@@ -1,6 +1,6 @@
 // 빌드 산출물 생성기: dist/site에 sitemap.xml을 만들고 og-image.png(1200×630)가 있는지 확인합니다.
-// 외부 요청 없이 로컬 파일만 씁니다(오프라인 빌드 가능). 하위 경로 사이트라 루트 robots.txt는 둘 수 없으므로
-// 만들지 않고, sitemap.xml 주소(https://eversync-ryushin01.pages.dev/sitemap.xml)는 docs/seo.md에 적습니다.
+// 외부 요청 없이 로컬 파일만 씁니다(오프라인 빌드 가능). robots.txt는 만들지 않습니다(운영의 /robots.txt는
+// Cloudflare가 만들어 줌). sitemap.xml 주소(https://eversync-ryushin01.pages.dev/sitemap.xml)는 docs/seo.md에 적습니다.
 //
 // og-image.png는 원본 로고(libs/ui/src/brand/logo-original.jpg)로 만들어 libs/ui/src/brand에 커밋해 둔 파일이며,
 // 허브 빌드가 사이트 루트로 내보냅니다. 여기서는 결과가 PNG 1200×630인지만 확인합니다(새 의존성 없음).
