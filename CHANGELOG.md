@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.7.1 - 2026-12-14
+
+### 수정
+
+- 보안: 간접 의존성 `css-what`을 6.2.2에서 8.1.0으로 올림(Dependabot 경고 3건, 선택자 파서). 6.x에는 패치판이 없어 `pnpm-workspace.yaml`의 `overrides`로 고정함. `react-native-svg`의 `css-select`가 쓰는 것으로, 앱은 그 경로(`react-native-svg/css`)를 쓰지 않음
+
 ## 1.7.0 - 2026-12-14
 
 ### 추가
