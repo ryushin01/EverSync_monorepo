@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { INGREDIENTS } from "./catalog";
-import { STATUS_FLOW, statusStep, transition } from "./order-status";
+import { isClosed, isPicked, isShipped, STATUS_FLOW, statusStep, transition } from "./order-status";
 import {
   compareLocation,
   createPickList,
@@ -133,6 +133,15 @@ describe("피킹 기록과 요약", () => {
 });
 
 describe("주문 상태 전이", () => {
+  it("상태 묶음 판정: 피킹 완료 이후·출고 이후·끝난 주문", () => {
+    expect(STATUS_FLOW.filter(isPicked)).toEqual(["picked", "shipped", "delivered", "settled"]);
+    expect(STATUS_FLOW.filter(isShipped)).toEqual(["shipped", "delivered", "settled"]);
+    expect([...STATUS_FLOW, "cancelled" as const].filter(isClosed)).toEqual([
+      "settled",
+      "cancelled",
+    ]);
+  });
+
   it("발주 → 피킹 → 피킹 완료 → 출고 → 납품 → 정산 순서로만 간다", () => {
     let status = STATUS_FLOW[0]!;
     for (const event of ["startPicking", "completePicking", "ship", "deliver", "settle"] as const) {

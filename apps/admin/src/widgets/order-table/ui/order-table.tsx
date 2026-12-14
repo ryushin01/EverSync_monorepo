@@ -1,5 +1,11 @@
 import { type AppState, storeName } from "@eversync/data";
-import { calculateOrderAmount, formatKRW, formatShortDate, type Order } from "@eversync/domain";
+import {
+  calculateOrderAmount,
+  formatKRW,
+  formatShortDate,
+  isPicked,
+  type Order,
+} from "@eversync/domain";
 import { dataTable, StatusBadge, TableScroll } from "@eversync/ui";
 import { Link } from "@tanstack/react-router";
 
@@ -34,7 +40,7 @@ export function OrderTable({ state, orders, caption, label }: Props) {
         <tbody>
           {orders.map((order) => {
             const amount = calculateOrderAmount(order, state.ingredients);
-            const delivered = ["picked", "shipped", "delivered", "settled"].includes(order.status);
+            const delivered = isPicked(order.status);
             return (
               <tr key={order.id}>
                 <th scope="row">

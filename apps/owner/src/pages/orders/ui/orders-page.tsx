@@ -4,6 +4,8 @@ import {
   calculateOrderAmount,
   formatKRW,
   formatShortDate,
+  isClosed,
+  isShipped,
   type Order,
   STATUS_FLOW,
   STATUS_LABEL,
@@ -51,8 +53,8 @@ export function OrdersPage() {
   const state = useAppState();
   const { notice, run } = useDispatchNotice();
   const orders = state.orders.filter((order) => order.storeId === STORE_ID);
-  const active = orders.filter((order) => !["settled", "cancelled"].includes(order.status));
-  const done = orders.filter((order) => ["settled", "cancelled"].includes(order.status));
+  const active = orders.filter((order) => !isClosed(order.status));
+  const done = orders.filter((order) => isClosed(order.status));
 
   const receive = (order: Order) =>
     run(
@@ -70,7 +72,7 @@ export function OrdersPage() {
           `${ingredientOf(state, line.ingredientId)?.name ?? line.ingredientId} ${line.packs}`,
       )
       .join(", ");
-    const shipped = ["shipped", "delivered", "settled"].includes(order.status);
+    const shipped = isShipped(order.status);
     return (
       <Row
         key={order.id}
