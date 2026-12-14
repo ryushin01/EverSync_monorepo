@@ -6,6 +6,8 @@ import {
   formatDateTime,
   formatKRW,
   groupUnsettledByStore,
+  localToday,
+  settlementsCsv,
 } from "@eversync/domain";
 import {
   Button,
@@ -19,12 +21,24 @@ import {
   TableScroll,
   usePageTitle,
 } from "@eversync/ui";
+import { Download } from "lucide-react";
+
 import { OrderTable } from "../../../widgets/order-table";
+
+/** 글을 파일로 내려받게 함. 서버 없이 브라우저 안에서 임시 주소(blob:)를 만들어 누르고 바로 지움 */
+function downloadText(fileName: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export function SettlementsPage() {
   usePageTitle("정산", "유통사 어드민");
   const state = useAppState();
-  const { notice, run } = useDispatchNotice();
+  const { notice, run, done } = useDispatchNotice();
   const groups = [...groupUnsettledByStore(state.orders)];
 
   const issue = (storeId: string, orderIds: string[]) =>
@@ -34,6 +48,14 @@ export function SettlementsPage() {
     );
   const paid = (settlementId: string) =>
     run({ type: "markPaid", settlementId }, `${settlementId} 입금을 확인했습니다.`);
+
+  const exportCsv = () => {
+    downloadText(
+      `eversync-settlements-${localToday()}.csv`,
+      settlementsCsv(state.settlements, (storeId) => storeName(state, storeId)),
+    );
+    done(`정산서 ${state.settlements.length}건을 CSV 파일로 내려받았습니다.`);
+  };
 
   return (
     <div css={{ display: "grid", gap: 48 }}>
@@ -162,6 +184,12 @@ export function SettlementsPage() {
             </table>
           </TableScroll>
         )}
+        {state.settlements.length > 0 ? (
+          <Button css={{ justifySelf: "start" }} onClick={exportCsv}>
+            <Download size={16} aria-hidden="true" />
+            CSV 내려받기
+          </Button>
+        ) : null}
       </section>
     </div>
   );
