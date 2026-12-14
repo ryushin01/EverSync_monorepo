@@ -2,6 +2,21 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.7.0 - 2026-12-14
+
+### 추가
+
+- 유통사 어드민 정산 화면에서 발행한 정산서를 CSV로 내려받음(`CSV 내려받기`). 서버 없이 브라우저가 파일을 만들어 오프라인에서도 되고, 금액은 합계를 낼 수 있게 숫자 그대로, 시각은 한국 시각으로 적음. 수식으로 읽힐 수 있는 글자 값(`=`·`+`·`-`·`@`·탭으로 시작)은 앞에 `'`를 붙여 막음(`@eversync/domain`의 `toCsv`·`settlementsCsv`)
+
+### 변경
+
+- 화면마다 배열로 다시 쓰던 주문 상태 묶음 판정을 `@eversync/domain`의 `isPicked`·`isShipped`·`isClosed`로 모음(어드민 주문 표, 점주 발주 내역)
+- 웹 데모 배너와 점주 앱에 두 벌이던 "데이터 초기화" 확인 상태를 `@eversync/data/react`의 `useDemoReset` 하나로 모음(동작은 그대로)
+
+### 수정
+
+- 1.6.1에서 루트만 올라가 어긋났던 앱·라이브러리 `package.json` 8곳의 `version`과 README 버전 배지(1.6.0)를 루트와 같은 값으로 맞춤
+
 ## 1.6.1 - 2026-12-14
 
 ### 변경
