@@ -35,7 +35,7 @@ jobs:
         run: bash scripts/ci-changes.sh
       # pnpm 버전은 package.json의 packageManager를 따름
       # 문서만 바뀌어도 서식 검사(Prettier)는 돌리므로 이 작업은 Node와 의존성을 늘 준비함
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
@@ -70,7 +70,7 @@ jobs:
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
         uses: actions/setup-node@v4
         with:
@@ -123,7 +123,7 @@ jobs:
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
         uses: actions/setup-node@v4
         with:
@@ -163,7 +163,7 @@ jobs:
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
         uses: actions/setup-node@v4
         with:
