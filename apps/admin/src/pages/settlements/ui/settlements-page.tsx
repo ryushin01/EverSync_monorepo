@@ -32,6 +32,7 @@ function downloadText(fileName: string, text: string) {
   link.href = url;
   link.download = fileName;
   link.click();
+  // 내려받기가 시작됐으면 임시 주소는 필요 없으므로 바로 풀어 메모리를 돌려줌
   URL.revokeObjectURL(url);
 }
 
@@ -54,6 +55,7 @@ export function SettlementsPage() {
       `eversync-settlements-${localToday()}.csv`,
       settlementsCsv(state.settlements, (storeId) => storeName(state, storeId)),
     );
+    // 파일 저장은 화면이 바뀌지 않으므로 role="status" 안내로 끝났음을 알림
     done(`정산서 ${state.settlements.length}건을 CSV 파일로 내려받았습니다.`);
   };
 
@@ -184,6 +186,7 @@ export function SettlementsPage() {
             </table>
           </TableScroll>
         )}
+        {/* 내려받을 정산서가 있을 때만 버튼을 보여 줌(빈 파일을 만들지 않음) */}
         {state.settlements.length > 0 ? (
           <Button css={{ justifySelf: "start" }} onClick={exportCsv}>
             <Download size={16} aria-hidden="true" />
