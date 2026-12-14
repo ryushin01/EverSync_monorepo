@@ -3,7 +3,13 @@ import { act, renderHook } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
-import { AppStoreProvider, useAppState, useAppStore, useDispatchNotice } from "./react";
+import {
+  AppStoreProvider,
+  useAppState,
+  useAppStore,
+  useDemoReset,
+  useDispatchNotice,
+} from "./react";
 import { createDemoState } from "./seed";
 import { createAppStore, createMemoryStorage } from "./store";
 
@@ -61,5 +67,33 @@ describe("React 훅", () => {
     expect(result.current.notice.tone).toBe("error");
     act(() => result.current.clear());
     expect(result.current.notice).toEqual({ text: "", tone: "info" });
+  });
+
+  it("useDemoReset: 확인을 받은 뒤에만 되돌리고, 되돌리면 안내를 남긴다", () => {
+    const { store, wrapper } = setup();
+    const seeded = store.getState().orders.length;
+    const submitted = store.getState().orders.find((item) => item.status === "submitted");
+    if (!submitted) throw new Error("데모에 접수 주문이 없음");
+    store.dispatch({ type: "cancelOrder", orderId: submitted.id });
+    const { result } = renderHook(() => useDemoReset(), { wrapper });
+
+    act(() => result.current.ask());
+    expect(result.current.confirming).toBe(true);
+    act(() => result.current.cancel());
+    expect(result.current).toMatchObject({ confirming: false, message: "" });
+    expect(store.getState().orders.find((item) => item.id === submitted.id)?.status).toBe(
+      "cancelled",
+    );
+
+    act(() => result.current.ask());
+    act(() => result.current.reset());
+    expect(result.current).toMatchObject({
+      confirming: false,
+      message: "데모 데이터를 처음 상태로 되돌렸습니다.",
+    });
+    expect(store.getState().orders).toHaveLength(seeded);
+    expect(store.getState().orders.find((item) => item.id === submitted.id)?.status).toBe(
+      "submitted",
+    );
   });
 });
