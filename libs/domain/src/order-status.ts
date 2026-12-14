@@ -50,3 +50,21 @@ export function transition(status: OrderStatus, event: OrderEvent): TransitionRe
 export function statusStep(status: OrderStatus): number {
   return STATUS_FLOW.indexOf(status);
 }
+
+const PICKED_OR_LATER: readonly OrderStatus[] = ["picked", "shipped", "delivered", "settled"];
+const SHIPPED_OR_LATER: readonly OrderStatus[] = ["shipped", "delivered", "settled"];
+
+/** 피킹이 끝나 납품 금액(담아 보낸 양)이 정해졌는지 */
+export function isPicked(status: OrderStatus): boolean {
+  return PICKED_OR_LATER.includes(status);
+}
+
+/** 창고를 떠났는지(출고 이후) */
+export function isShipped(status: OrderStatus): boolean {
+  return SHIPPED_OR_LATER.includes(status);
+}
+
+/** 더 진행할 일이 없는 끝난 주문인지(정산 완료·취소) */
+export function isClosed(status: OrderStatus): boolean {
+  return status === "settled" || status === "cancelled";
+}

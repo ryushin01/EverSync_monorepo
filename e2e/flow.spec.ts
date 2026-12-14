@@ -45,6 +45,16 @@ test("발주에서 정산까지 세 화면 축을 잇는다", async ({ page }) =
     .click();
   await expect(page.getByRole("main").getByRole("status")).toContainText("입금을 확인했습니다");
 
+  // 발행한 정산서를 CSV로 내려받음(서버 없이 브라우저가 파일을 만듦, CSP에 막히지 않아야 함)
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "CSV 내려받기" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toMatch(/^eversync-settlements-\d{4}-\d{2}-\d{2}\.csv$/);
+  await expect(page.getByRole("main").getByRole("status")).toContainText(
+    "CSV 파일로 내려받았습니다",
+  );
+
   await page.goto(`admin/order?id=${orderId}`);
   await expect(page.getByRole("main").getByText("정산 완료").first()).toBeVisible();
 });

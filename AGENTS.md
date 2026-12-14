@@ -11,9 +11,9 @@
 
 ## 2. 기술 스택과 구조
 
-- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.88 + react-native-web(점주 앱), Lucide 아이콘, 로고 이미지(WebP·PNG), zod 4, Cloudflare Pages, html-validate
-- `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
-- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@eversync/data/react`), 선택자
+- Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.89 + react-native-web(점주 앱), Lucide 아이콘, 로고 이미지(WebP·PNG), zod 4, Cloudflare Pages, html-validate
+- `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이·상태 묶음 판정 `isPicked`·`isShipped`·`isClosed`, CSV `toCsv`·`settlementsCsv`)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
+- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@eversync/data/react`: `useAppState`·`useDispatchNotice`·`useDemoReset`), 선택자
 - `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@eversync/ui/vite`)
 - `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
 - 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).

@@ -55,6 +55,23 @@ describe("유통사 어드민", () => {
     expect(store.getState().settlements[0]?.paidAt).not.toBeNull();
   });
 
+  it("발행한 정산서를 CSV로 내려받으면 파일을 만들고 알린다", async () => {
+    const { store, user } = setup("/settlements");
+    // jsdom에는 blob 주소가 없어 만든 내용만 받아 둠
+    const blobs: Blob[] = [];
+    URL.createObjectURL = (blob: Blob) => (blobs.push(blob), "blob:test");
+    URL.revokeObjectURL = () => {};
+    await user.click(await screen.findByRole("button", { name: "CSV 내려받기" }));
+
+    const count = store.getState().settlements.length;
+    const text = (await blobs[0]?.text()) ?? "";
+    expect(text.trim().split("\r\n")).toHaveLength(count + 1);
+    expect(text).toContain(store.getState().settlements[0]?.id);
+    expect(within(screen.getByRole("main")).getByRole("status")).toHaveTextContent(
+      `정산서 ${count}건을 CSV 파일로 내려받았습니다`,
+    );
+  });
+
   it("입고 폼: 오류를 칸에 잇고 첫 오류 칸으로 초점을 옮긴 뒤, 고치면 입고한다", async () => {
     const { store, user } = setup("/inventory");
     await user.click(await screen.findByRole("button", { name: "입고" }));

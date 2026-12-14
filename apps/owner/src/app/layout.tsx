@@ -1,6 +1,6 @@
-import { useAppStore } from "@eversync/data/react";
+import { useDemoReset } from "@eversync/data/react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { DEMO, HUB_URL } from "../shared/config";
@@ -14,9 +14,7 @@ const TABS = [
 
 /** 공개 데모 안내와 데이터 초기화(확인 한 번 더) */
 function DemoBar() {
-  const store = useAppStore();
-  const [confirming, setConfirming] = useState(false);
-  const [message, setMessage] = useState("");
+  const { confirming, message, ask, cancel, reset } = useDemoReset();
   return (
     <View role="region" aria-label="데모 안내" style={styles.demo}>
       <Text style={[text.muted, { textAlign: "center" }]}>
@@ -27,28 +25,11 @@ function DemoBar() {
         {confirming ? (
           <>
             <Text style={text.muted}>처음 상태로 되돌릴까요?</Text>
-            <Button
-              label="되돌리기"
-              variant="danger"
-              compact
-              onPress={() => {
-                store.reset();
-                setConfirming(false);
-                setMessage("데모 데이터를 처음 상태로 되돌렸습니다.");
-              }}
-            />
-            <Button label="취소" variant="ghost" compact onPress={() => setConfirming(false)} />
+            <Button label="되돌리기" variant="danger" compact onPress={reset} />
+            <Button label="취소" variant="ghost" compact onPress={cancel} />
           </>
         ) : (
-          <Button
-            label="데이터 초기화"
-            variant="ghost"
-            compact
-            onPress={() => {
-              setMessage("");
-              setConfirming(true);
-            }}
-          />
+          <Button label="데이터 초기화" variant="ghost" compact onPress={ask} />
         )}
       </View>
       <Text role="status" style={[text.muted, { color: colors.ok }]}>

@@ -1,7 +1,7 @@
 import { css } from "@emotion/react";
-import { useAppStore } from "@eversync/data/react";
+import { useDemoReset } from "@eversync/data/react";
 import { RotateCcw } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState, ViewTransition } from "react";
+import { type ReactNode, useEffect, useRef, ViewTransition } from "react";
 
 import { colors, fonts, TOUCH } from "../tokens";
 import { Logo } from "./logo";
@@ -23,9 +23,7 @@ const skipLink = css`
 
 /** 공개 데모 안내와 데이터 초기화(확인 한 번 더) */
 export function DemoBanner() {
-  const store = useAppStore();
-  const [confirming, setConfirming] = useState(false);
-  const [message, setMessage] = useState("");
+  const { confirming, message, ask, cancel, reset } = useDemoReset();
   return (
     <section
       aria-label="데모 안내"
@@ -50,34 +48,15 @@ export function DemoBanner() {
       {confirming ? (
         <span css={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
           <span>처음 상태로 되돌릴까요?</span>
-          <Button
-            variant="danger"
-            css={{ minHeight: 36, padding: "4px 14px" }}
-            onClick={() => {
-              store.reset();
-              setConfirming(false);
-              setMessage("데모 데이터를 처음 상태로 되돌렸습니다.");
-            }}
-          >
+          <Button variant="danger" css={{ minHeight: 36, padding: "4px 14px" }} onClick={reset}>
             되돌리기
           </Button>
-          <Button
-            variant="ghost"
-            css={{ minHeight: 36, padding: "4px 14px" }}
-            onClick={() => setConfirming(false)}
-          >
+          <Button variant="ghost" css={{ minHeight: 36, padding: "4px 14px" }} onClick={cancel}>
             취소
           </Button>
         </span>
       ) : (
-        <Button
-          variant="ghost"
-          css={{ minHeight: 36, padding: "4px 14px" }}
-          onClick={() => {
-            setMessage("");
-            setConfirming(true);
-          }}
-        >
+        <Button variant="ghost" css={{ minHeight: 36, padding: "4px 14px" }} onClick={ask}>
           <RotateCcw size={16} aria-hidden="true" />
           데이터 초기화
         </Button>
