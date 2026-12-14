@@ -11,10 +11,6 @@
 - GitHub Actions: `actions/checkout` v7, `actions/setup-node` v7, `pnpm/action-setup` v6, `actions/cache` v6, `actions/upload-artifact` v7(#24~#28)
 - `@types/node`는 실행 환경(Node 24, `.node-version`)에 맞춰 24.19.5로만 올림. #30(26.x)은 Node 26 전용 API 타입이 섞여 들어오므로 반영하지 않음
 
-### 수정
-
-- `docs/DECISIONS.md`·`docs/wbs/*.md` 표 구분선이 Prettier 서식 검사에 걸리던 것(내용 변경 없음)
-
 ## 1.6.0 - 2026-12-12
 
 ### 변경
