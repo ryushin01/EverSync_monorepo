@@ -28,20 +28,20 @@ jobs:
     name: Lint · FSD · Format · Typecheck · Test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
         run: bash scripts/ci-changes.sh
       # pnpm 버전은 package.json의 packageManager를 따름
       # 문서만 바뀌어도 서식 검사(Prettier)는 돌리므로 이 작업은 Node와 의존성을 늘 준비함
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             .nx/cache
@@ -64,20 +64,20 @@ jobs:
     name: Build · Size · E2E
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-e2e-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -87,7 +87,7 @@ jobs:
       # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
       - if: steps.changes.outputs.code == 'true'
         id: pw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
@@ -100,7 +100,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: pnpm check build e2e
       # 실패할 때만 리포트와 차이 이미지를 올림(7일 보관)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: e2e-report
@@ -114,23 +114,23 @@ jobs:
     name: Visual
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --ipc=host
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-visual-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -139,7 +139,7 @@ jobs:
         run: pnpm install --frozen-lockfile
       - if: steps.changes.outputs.code == 'true'
         run: pnpm check site visual
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: visual-report
@@ -157,20 +157,20 @@ jobs:
       matrix:
         app: [hub, owner, picking, admin]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: changes
         run: bash scripts/ci-changes.sh
       - if: steps.changes.outputs.code == 'true'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
           cache: pnpm
       - if: steps.changes.outputs.code == 'true'
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .nx/cache
           key: nx-build-lh-${{ matrix.app }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
@@ -180,7 +180,7 @@ jobs:
       # Playwright 브라우저 캐시: 맞으면 내려받지 않고 시스템 의존성만 설치
       - if: steps.changes.outputs.code == 'true'
         id: pw
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
@@ -193,7 +193,7 @@ jobs:
         run: pnpm check site lighthouse
         env:
           LHCI_APP: ${{ matrix.app }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: lighthouse-${{ matrix.app }}

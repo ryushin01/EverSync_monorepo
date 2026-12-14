@@ -2,6 +2,19 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.6.1 - 2026-12-14
+
+### 변경
+
+- 의존성 갱신(Dependabot PR 7건을 ryushin01 커밋 하나로): 그룹 PR #37의 26개 패키지(`@tanstack/react-router` 1.171.0, `vite` 8.4.2, `vitest` 5.1.2, `react-native` 0.88.2, `eslint` 10.16.0, `typescript-eslint` 8.75.0, `prettier` 3.10.2, `lucide-react` 1.89.0, `@fontsource/*` 5.3.1 등)
+- `@playwright/test`를 설치된 판 1.66.0으로 맞추고, CI 시각 회귀 컨테이너 이미지를 `mcr.microsoft.com/playwright:v1.66.0-noble`로 맞춤(브라우저 판이 같아야 기준 이미지와 비교됨)
+- GitHub Actions: `actions/checkout` v7, `actions/setup-node` v7, `pnpm/action-setup` v6, `actions/cache` v6, `actions/upload-artifact` v7(#24~#28)
+- `@types/node`는 실행 환경(Node 24, `.node-version`)에 맞춰 24.19.5로만 올림. #30(26.x)은 Node 26 전용 API 타입이 섞여 들어오므로 반영하지 않음
+
+### 수정
+
+- `docs/DECISIONS.md`·`docs/wbs/*.md` 표 구분선이 Prettier 서식 검사에 걸리던 것(내용 변경 없음)
+
 ## 1.6.0 - 2026-12-12
 
 ### 변경
