@@ -122,17 +122,17 @@ docs/          문서와 스크린샷
 
 ## 문서
 
-- [AGENTS.md](AGENTS.md): 작업 규칙·명령
-- [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
-- [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
-- [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
-- [docs/design.md](docs/design.md): 디자인 토큰과 접근성
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): 개발 준비·명령·규칙 요약
+- [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
+- [docs/design.md](docs/design.md): 디자인 토큰과 접근성
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare Pages 배포·되돌리기
+- [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
 - [docs/RUNBOOK.md](docs/RUNBOOK.md): 운영 매뉴얼
+- [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
 - [docs/adr/](docs/adr/): 주요 결정 기록
 - [ROADMAP.md](ROADMAP.md) · [SECURITY.md](SECURITY.md)
 - [CHANGELOG.md](CHANGELOG.md): 버전 기록
+- [AGENTS.md](AGENTS.md): 작업 규칙·명령
 
 ## 웹 폰트
 
