@@ -63,7 +63,7 @@
 - **당겨서 새로 고침:** 점주 앱과 피킹 태블릿은 화면을 맨 위에서 아래로 당기면 저장소를 다시 읽습니다(네이티브는 `RefreshControl`, 웹 데모는 직접 만든 터치 당김). 키보드·낭독기로는 머리글의 "새로 고침" 버튼이 같은 일을 하고, 진행·완료를 `role="status"`로 알립니다.
 - **상태:** 발주 접수 → 피킹 중 → 피킹 완료 → 출고 → 납품 완료 → 정산 완료(접수 단계에서만 취소). 순서를 건너뛰면 이유를 알려 줍니다.
 
-계산은 모두 `libs/domain`의 순수 함수이고 단위 테스트로 검증합니다. 자세한 구조는 [docs/architecture.md](docs/architecture.md).
+계산은 모두 `libs/domain`의 순수 함수이고 단위 테스트로 검증합니다. 자세한 구조는 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Zero 연결 모드(선택)
 
@@ -75,7 +75,7 @@
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 모노레포 | Nx 24, pnpm workspaces                                                                                                                           |
 | 웹 앱    | Vite 8, React 19, TypeScript 6(strict), TanStack Router, Emotion, Lucide                                                                         |
-| 점주 앱  | React Native 0.88, react-native-web 0.21(웹 데모), lucide-react-native·react-native-svg(네이티브)                                                |
+| 점주 앱  | React Native 0.89, react-native-web 0.22(웹 데모), lucide-react-native·react-native-svg(네이티브)                                                |
 | 데이터   | 순수 리듀서 + 브라우저 저장소(`localStorage`, zod 검증), 탭 사이 동기화                                                                          |
 | 구조     | Feature-Sliced Design(Steiger)                                                                                                                   |
 | 품질     | ESLint(jsx-a11y, react-hooks), Prettier, Vitest + Testing Library, Playwright E2E + axe, html-validate(빌드 HTML과 렌더링한 DOM), GitHub Actions |
@@ -124,12 +124,14 @@ docs/          문서와 스크린샷
 ## 문서
 
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): 개발 준비·명령·규칙 요약
-- [docs/architecture.md](docs/architecture.md): 구조와 데이터 흐름
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): 구조와 데이터 흐름
+- [docs/sequence-diagrams.md](docs/sequence-diagrams.md): 주요 흐름 시퀀스 다이어그램(상태 변경, 발주→정산, 탭 간 동기화, Zero 연결)
 - [docs/design.md](docs/design.md): 디자인 토큰과 접근성
 - [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md): Cloudflare Pages 배포·되돌리기
 - [docs/quality.md](docs/quality.md): 품질 검사(커버리지·시각 회귀·성능 예산·접근성)와 CI
 - [docs/RUNBOOK.md](docs/RUNBOOK.md): 운영 매뉴얼
 - [docs/demo-offline.md](docs/demo-offline.md): 데모 모드와 오프라인 동작
+- [docs/seo.md](docs/seo.md): 검색·공유 메타
 - [docs/adr/](docs/adr/): 주요 결정 기록
 - [ROADMAP.md](ROADMAP.md) · [SECURITY.md](SECURITY.md)
 - [CHANGELOG.md](CHANGELOG.md): 버전 기록

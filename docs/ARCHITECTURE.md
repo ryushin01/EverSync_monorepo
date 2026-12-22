@@ -11,9 +11,12 @@ apps/
 libs/
   domain/    계산 순수 함수, zod 스키마, 기본 카탈로그
   data/      상태 스키마, 리듀서, 데모 시드, 저장소, React 훅, 선택자
-  ui/        디자인 토큰, 웹 공통 컴포넌트(Emotion), 글꼴, 로고·파비콘·OG 이미지(brand/), 브랜드 플러그인
-e2e/         Playwright(흐름·접근성·오프라인)
-scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별 index.html·404.html), 배포 흉내 로컬 서버(serve-site.mjs)
+  ui/        디자인 토큰, 웹 공통 컴포넌트(Emotion), 글꼴, 로고·파비콘·OG 이미지(brand/), 브랜드 Vite 플러그인, 웹 당겨서 새로 고침(pull-to-refresh)
+  sync-zero/ 선택 모드 Zero 연결(스키마·뮤테이터·쿼리·저장소, VITE_SYNC=zero 빌드에서만 번들에 들어감)
+e2e/         Playwright(흐름·접근성·오프라인·시각 회귀)
+deploy/      운영 응답 헤더(_headers: 보안·캐시)
+scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별 index.html·404.html), 배포 흉내 로컬 서버(serve-site.mjs),
+             CI와 같은 검사(check.mjs), 시각 회귀 Docker 실행(visual.mjs), SEO 파일 생성(generate-seo.mjs), Zero 검증(verify-sync.mjs)
 ```
 
 라이브러리는 빌드하지 않고 소스(`src/index.ts`)를 그대로 내보내며, 앱의 Vite가 함께 번들합니다. Nx는 각 패키지의 `package.json` 스크립트(`build`, `test`, `typecheck`, `lint:fsd`)를 작업으로 읽고 결과를 캐시합니다(`nx.json`).
@@ -24,7 +27,7 @@ scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별
 
 ## 주소
 
-- 사이트 하위 경로 `VITE_SITE_BASE`(기본 `/`) 아래에 첫 화면, `owner/`, `picking/`, `admin/`이 있습니다. 각 앱의 Vite `base`와 라우터 `basepath`가 이 값에서 나옵니다(`appBase()`).
+- 사이트 하위 경로 `VITE_SITE_BASE`(기본 `/`) 아래에 첫 화면, `owner/`, `picking/`, `admin/`이 있습니다. 각 앱의 Vite `base`가 이 값에서 나오고(`libs/ui/src/brand/vite-plugin.ts`의 `appBase()`), 라우터 `basepath`는 그 결과인 `import.meta.env.BASE_URL`을 씁니다.
 - 화면 경로: 점주 `/`·`/stock`·`/orders`, 피킹 `/`·`/order?id=`, 어드민 `/`·`/orders?status=`·`/order?id=`·`/inventory`·`/settlements`. 검색 값은 zod로 검증합니다.
 
 ## 데이터 흐름
@@ -37,13 +40,14 @@ scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별
 
 ## 주요 액션
 
-| 액션                                                       | 화면              | 하는 일                                                   |
-| ---------------------------------------------------------- | ----------------- | --------------------------------------------------------- |
-| `savePlan` / `placeOrder` / `cancelOrder`                  | 점주              | 판매 예정 저장, 발주(번호 `PO-MMDD-NNN`), 접수 단계 취소  |
-| `startPicking` / `recordPick` / `completePicking` / `ship` | 피킹              | FEFO 피킹 목록 만들기, 담은 팩 기록, 창고 재고 차감, 출고 |
-| `receive` / `discardStock`                                 | 점주(어드민 대리) | 납품 검수로 매장 재고에 넣기, 만료 재고 폐기              |
-| `issueSettlement` / `markPaid` / `receiveWarehouseLot`     | 어드민            | 정산서 발행(`ST-…`), 입금 확인, 창고 입고(`WL-…`)         |
-| `replace`                                                  | 공통              | 상태 통째로 바꾸기(초기화)                                |
+| 액션                                                       | 화면                       | 하는 일                                                   |
+| ---------------------------------------------------------- | -------------------------- | --------------------------------------------------------- |
+| `savePlan` / `placeOrder` / `cancelOrder`                  | 점주(취소는 어드민도)      | 판매 예정 저장, 발주(번호 `PO-MMDD-NNN`), 접수 단계 취소  |
+| `startPicking` / `recordPick` / `completePicking` / `ship` | 피킹                       | FEFO 피킹 목록 만들기, 담은 팩 기록, 창고 재고 차감, 출고 |
+| `receive` / `discardStock`                                 | 점주(검수는 어드민 대리도) | 납품 검수로 매장 재고에 넣기, 만료 재고 폐기              |
+| `issueSettlement` / `markPaid` / `receiveWarehouseLot`     | 어드민                     | 정산서 발행(`ST-…`), 입금 확인, 창고 입고(`WL-…`)         |
+
+데이터 초기화는 액션이 아니라 `store.reset()`(처음 상태, 데모면 시드로 되돌림)이고, 새로 고침은 `store.reload()`(저장소에서 다시 읽음)입니다. 흐름 그림은 [sequence-diagrams.md](sequence-diagrams.md).
 
 ## 데모 시드
 
