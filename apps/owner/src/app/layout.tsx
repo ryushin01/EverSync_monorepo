@@ -1,10 +1,18 @@
-import { useDemoReset } from "@eversync/data/react";
+import { useDemoReset, useStoreRefresh } from "@eversync/data/react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Platform,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import { DEMO, HUB_URL } from "../shared/config";
-import { Button, colors, Icons, Logo, TabButton, text, TOUCH } from "../shared/ui";
+import { Button, colors, Icons, Logo, PullRefresh, TabButton, text, TOUCH } from "../shared/ui";
 
 const TABS = [
   { to: "/", label: "발주", icon: Icons.ShoppingBasket, title: "발주 계산" },
@@ -45,6 +53,8 @@ export function RootLayout() {
   // 새로 고침하면 정적 호스팅이 끝에 /를 붙이므로(…/stock/) 떼고 비교
   const path = pathname.replace(/\/+$/, "");
   const current = TABS.find((tab) => tab.to !== "/" && path.endsWith(tab.to)) ?? TABS[0];
+  // 세 화면(발주·재고·주문)이 이 본문 스크롤 하나를 함께 쓰므로 새로 고침도 여기 한 곳에 둠
+  const { refreshing, notice, refresh } = useStoreRefresh();
 
   useEffect(() => {
     if (Platform.OS === "web") document.title = `${current.title} · 점주 앱 · EverSync`;
@@ -65,8 +75,31 @@ export function RootLayout() {
           <Logo size={20} />
           <Text style={[text.display, { fontSize: 22 }]}>EverSync</Text>
         </Pressable>
-        <Text style={text.eyebrow}>Owner · 한끼 성수점</Text>
+        <View style={styles.headerEnd}>
+          <Text style={text.eyebrow}>Owner · 한끼 성수점</Text>
+          {/* 당김 제스처를 쓸 수 없는 키보드·낭독기 사용자를 위한 같은 동작의 버튼 */}
+          <Button
+            label="새로 고침"
+            variant="ghost"
+            compact
+            hideLabel
+            icon={<Icons.RefreshCw size={18} color={colors.muted} aria-hidden />}
+            onPress={refresh}
+          />
+        </View>
       </View>
+      {/* 비어 있을 때는 높이가 없고, 새로 고침 중·끝남·실패를 낭독기에 알림 */}
+      <Text
+        role={notice.tone === "error" ? "alert" : "status"}
+        style={[
+          text.muted,
+          styles.refreshNote,
+          { color: notice.tone === "error" ? colors.danger : colors.muted },
+        ]}
+      >
+        {notice.text}
+      </Text>
+      <PullRefresh refreshing={refreshing} onRefresh={refresh} scrollId="main" />
       {/* 본문만 스크롤하므로, 안에 버튼이 하나도 없을 때도 키보드로 스크롤하도록 초점을 받게 함(WCAG 2.1.1) */}
       <ScrollView
         role="main"
@@ -74,6 +107,18 @@ export function RootLayout() {
         focusable
         style={styles.scroll}
         contentContainerStyle={styles.content}
+        // 웹(react-native-web)의 RefreshControl은 당김 없이 DOM만 한 겹 더하므로 네이티브에만 붙임
+        refreshControl={
+          Platform.OS === "web" ? undefined : (
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={refresh}
+              tintColor={colors.signal}
+              colors={[colors.signal]}
+              progressBackgroundColor={colors.surface}
+            />
+          )
+        }
       >
         <Outlet />
       </ScrollView>
@@ -140,6 +185,8 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   brand: { flexDirection: "row", alignItems: "center", gap: 10, minHeight: TOUCH },
+  headerEnd: { flexDirection: "row", alignItems: "center", gap: 4 },
+  refreshNote: { textAlign: "center", paddingHorizontal: 20 },
   scroll: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48 },
   tabbar: { borderTopWidth: 1, borderColor: colors.line, backgroundColor: colors.bg },

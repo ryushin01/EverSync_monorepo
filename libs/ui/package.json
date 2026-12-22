@@ -1,12 +1,13 @@
 {
   "name": "@eversync/ui",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "private": true,
   "type": "module",
   "description": "로고·디자인 토큰·웹 공통 컴포넌트(Emotion)",
   "exports": {
     ".": "./src/index.ts",
     "./tokens": "./src/tokens.ts",
+    "./pull-to-refresh": "./src/pull-to-refresh.tsx",
     "./brand": "./src/brand/index.ts",
     "./vite": "./src/brand/vite-plugin.ts",
     "./fonts.css": "./src/fonts.css",

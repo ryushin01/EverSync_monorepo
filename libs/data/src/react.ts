@@ -3,6 +3,8 @@ import {
   createElement,
   type ReactNode,
   use,
+  useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -48,6 +50,39 @@ export function useDemoReset() {
       setMessage("데모 데이터를 처음 상태로 되돌렸습니다.");
     },
   };
+}
+
+/** 진행 표시가 눈에 보이도록 새로 고침 표시를 유지하는 최소 시간 */
+export const REFRESH_MIN_MS = 500;
+
+/** 당겨서 새로 고침·새로 고침 버튼 공용: 저장소를 다시 읽고 진행·결과 안내를 남김(웹·점주 앱 공용) */
+export function useStoreRefresh(minMs: number = REFRESH_MIN_MS) {
+  const store = useAppStore();
+  const [refreshing, setRefreshing] = useState(false);
+  const [notice, setNotice] = useState<Notice>(EMPTY_NOTICE);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // 화면을 떠난 뒤 남은 타이머가 상태를 바꾸지 않게 정리
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const refresh = () => {
+    // 진행 중에 다시 당기거나 눌러도 한 번만 처리
+    if (refreshing) return;
+    setRefreshing(true);
+    setNotice({ text: "새로 고치는 중…", tone: "info" });
+    let result: Notice = { text: "최신 데이터로 새로 고쳤습니다.", tone: "info" };
+    try {
+      // 서버가 없으므로 브라우저 저장소(네이티브는 메모리)를 다시 읽음. 오프라인에서도 같음
+      store.reload();
+    } catch {
+      result = { text: "새로 고치지 못했습니다. 다시 시도해 주세요.", tone: "error" };
+    }
+    timer.current = setTimeout(() => {
+      setRefreshing(false);
+      setNotice(result);
+    }, minMs);
+  };
+
+  return { refreshing, notice, refresh };
 }
 
 export type NoticeTone = "info" | "error";
