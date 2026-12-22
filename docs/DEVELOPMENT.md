@@ -28,7 +28,7 @@
 
 ## 규칙 요약
 
-- 앱 안은 Feature-Sliced Design, 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서입니다. 구조는 `docs/architecture.md`.
+- 앱 안은 Feature-Sliced Design, 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서입니다. 구조는 `docs/ARCHITECTURE.md`.
 - TypeScript strict, `any`·`as`(`as const` 제외)·`@ts-ignore` 금지, 외부 입력은 zod 검증입니다.
 - 계산 로직을 바꾸면 `libs/domain` 단위 테스트를 먼저 고칩니다. 버그를 고치면 고치기 전에 실패하는 테스트를 넣습니다.
 - 커밋은 Conventional Commits, 버전을 올린 PR만 끝에 `x.y.z`. 버전은 루트와 모든 앱·패키지 `package.json`을 같은 값으로 맞춥니다.

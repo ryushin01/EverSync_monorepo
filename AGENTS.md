@@ -1,6 +1,6 @@
 # EverSync_monorepo — 에이전트 작업 안내
 
-이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/architecture.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다. 개발·운영 문서: `docs/DEVELOPMENT.md`·`DEPLOYMENT.md`·`RUNBOOK.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
+이 파일은 이 저장소의 규칙입니다. 자세한 내용은 `README.md`, `docs/ARCHITECTURE.md`, `docs/sequence-diagrams.md`, `docs/demo-offline.md`, `docs/quality.md`, `docs/design.md`, `CHANGELOG.md`에 있습니다. 개발·운영 문서: `docs/DEVELOPMENT.md`·`DEPLOYMENT.md`·`RUNBOOK.md`, 결정 기록 `docs/adr/`, 로드맵 `ROADMAP.md`, 보안 `SECURITY.md`.
 
 ## 1. 프로젝트 개요
 
@@ -15,6 +15,7 @@
 - `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이·상태 묶음 판정 `isPicked`·`isShipped`·`isClosed`, CSV `toCsv`·`settlementsCsv`)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
 - `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@eversync/data/react`: `useAppState`·`useDispatchNotice`·`useDemoReset`·`useStoreRefresh`), 선택자
 - `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@eversync/ui/vite`), 웹용 당겨서 새로 고침(`@eversync/ui/pull-to-refresh`: `usePullToRefresh`·`PullIndicator`, Emotion 없음, 점주 웹 데모·피킹 공용)
+- `libs/sync-zero`: 선택 모드 Zero 연결(스키마·뮤테이터·쿼리·저장소 `createZeroStore`·API 서버). `VITE_SYNC=zero` 빌드에서만 `import()`로 들어가고 기본 빌드에는 없습니다(`docs/sync-zero.md`).
 - `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
 - 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).
 - 로고는 네이비 바탕(`#1e3a5f`)의 하늘색(`#87ceeb`) 무한대 표시(`libs/ui/src/brand/logo.svg`, 직접 제작)입니다. 그 SVG에서 만든 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`·`apple-touch-icon.png`(로고 바탕색으로 꽉 채움), `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "EverSync"이고, 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 프라이머리 컬러는 로고의 하늘색 `#87ceeb`(토큰 `signal`)입니다.
