@@ -2,6 +2,14 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.1 - 2026-12-23
+
+### 변경
+
+- 의존성 마이너·패치 14개를 올림: `@lhci/cli` 0.18.0, `@playwright/test` 1.66.1, `html-validate` 11.29.0, `prettier` 3.10.3, `typescript-eslint` 8.76.0, `lucide-react`·`lucide-react-native` 1.94.0, `@types/react` 19.3.4, `jsdom` 31.3.0, `vite` 8.4.4, `react-native` 0.89.1, `react-native-web` 0.22.0, `@rocicorp/zero` 1.13.0, `tsx` 4.23.16
+- CI 시각 회귀 컨테이너 이미지를 `@playwright/test`와 같은 `v1.66.1-noble`로 맞춤(버전이 어긋나면 브라우저 실행 파일을 찾지 못해 실패)
+- Dependabot이 `@types/node` 메이저 업데이트를 제안하지 않게 함. 런타임 Node(24)보다 높은 타입(26)은 없는 API를 허용하므로 Node를 올릴 때 함께 올림
+
 ## 1.8.0 - 2026-12-22
 
 ### 추가

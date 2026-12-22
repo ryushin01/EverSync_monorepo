@@ -1,6 +1,6 @@
 {
   "name": "@eversync/data",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "private": true,
   "type": "module",
   "description": "브라우저 저장소 기반 상태·리듀서·데모 시드",
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "jsdom": "^31.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
