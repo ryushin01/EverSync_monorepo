@@ -30,7 +30,7 @@
     "@fontsource/nanum-gothic": "^5.3.1",
     "@fontsource/pt-serif": "^5.3.1",
     "@fontsource/roboto-condensed": "^5.3.1",
-    "lucide-react": "^1.89.0"
+    "lucide-react": "^1.94.0"
   },
   "peerDependencies": {
     "react": "^19.3.1"
@@ -42,7 +42,7 @@
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@vitejs/plugin-react": "^6.3.1",
-    "jsdom": "^31.1.0",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "~6.0.3",
