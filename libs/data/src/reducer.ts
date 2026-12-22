@@ -33,8 +33,7 @@ export type Action =
       expiresOn: IsoDate;
       location: string;
     }
-  | { type: "discardStock"; storeId: string; lotId: string }
-  | { type: "replace"; state: AppState };
+  | { type: "discardStock"; storeId: string; lotId: string };
 
 export interface ReduceContext {
   /** ISO 날짜·시각 */
@@ -218,8 +217,5 @@ export function reduce(state: AppState, action: Action, context: ReduceContext):
         },
       };
     }
-
-    case "replace":
-      return action.state;
   }
 }

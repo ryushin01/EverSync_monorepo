@@ -1,6 +1,6 @@
 {
   "name": "eversync",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "private": true,
   "description": "식당 식자재 발주 → 창고 피킹 → 출고·납품 → 정산을 잇는 모노레포",
   "packageManager": "pnpm@12.16.1",
@@ -34,7 +34,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
-    "@feature-sliced/steiger-plugin": "^0.8.2",
+    "@feature-sliced/steiger-plugin": "^0.9.0",
     "@lhci/cli": "^0.18.0",
     "@playwright/test": "^1.66.1",
     "@size-limit/file": "^14.3.0",
@@ -50,7 +50,7 @@
     "nx": "^24.1.1",
     "prettier": "^3.10.3",
     "size-limit": "^14.3.0",
-    "steiger": "^0.10.0",
+    "steiger": "^0.11.0",
     "stylelint": "^18.2.0",
     "stylelint-config-standard": "^41.1.0",
     "typescript": "~6.0.3",
