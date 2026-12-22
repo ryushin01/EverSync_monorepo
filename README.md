@@ -1,7 +1,7 @@
 # EverSync(에버싱크) - 발주에서 정산까지
 
 [![CI](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ryushin01/EverSync_monorepo/actions/workflows/ci.yml)
-![version](https://img.shields.io/badge/version-1.7.1-87ceeb)
+![version](https://img.shields.io/badge/version-1.8.0-87ceeb)
 
 식당이 내일 팔 메뉴 수를 넣으면 레시피로 필요한 식자재 양을 계산하고, 영업일까지 유통기한이 남은 재고를 뺀 만큼 발주합니다. 그 발주가 **창고 피킹 → 출고 → 납품 검수 → 정산**까지 끊기지 않고 이어지는, 점주·창고·유통사를 하나로 잇는 서비스입니다.
 
@@ -60,6 +60,7 @@
 - **납품:** 담아 보낸 팩이 창고 묶음의 유통기한을 그대로 이어받아 매장 재고가 됩니다.
 - **정산:** 실제로 담아 보낸 양 × 발주 시점 공급가만 청구하고, 과세 품목 공급가에만 부가세 10%(원 미만 버림)를 붙입니다.
 - **정산서 내려받기:** 발행한 정산서 목록을 CSV(UTF-8 BOM, 금액은 숫자 그대로)로 내려받습니다. 서버 없이 브라우저가 파일을 만들고, `=`·`+`·`-`·`@`로 시작하는 글자 값은 수식으로 실행되지 않게 앞에 `'`를 붙입니다.
+- **당겨서 새로 고침:** 점주 앱과 피킹 태블릿은 화면을 맨 위에서 아래로 당기면 저장소를 다시 읽습니다(네이티브는 `RefreshControl`, 웹 데모는 직접 만든 터치 당김). 키보드·낭독기로는 머리글의 "새로 고침" 버튼이 같은 일을 하고, 진행·완료를 `role="status"`로 알립니다.
 - **상태:** 발주 접수 → 피킹 중 → 피킹 완료 → 출고 → 납품 완료 → 정산 완료(접수 단계에서만 취소). 순서를 건너뛰면 이유를 알려 줍니다.
 
 계산은 모두 `libs/domain`의 순수 함수이고 단위 테스트로 검증합니다. 자세한 구조는 [docs/architecture.md](docs/architecture.md).

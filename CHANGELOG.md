@@ -2,6 +2,20 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.0 - 2026-12-22
+
+### 추가
+
+- 점주 모바일 앱(발주·재고·주문)과 피킹 태블릿 앱(대기열·피킹 목록)에 당겨서 새로 고침을 넣음. 화면을 맨 위에서 아래로 임계 거리(64px) 넘게 당겼다 놓으면 저장소를 다시 읽고(`store.reload()`), 그동안 진행 표시가 보였다 사라짐. 서버가 없는 기본 모드·오프라인에서도 같음
+  - 네이티브는 `ScrollView`의 `RefreshControl`. react-native-web의 `RefreshControl`은 당김을 처리하지 않는 빈 `View`라서, 웹 데모(배포본)는 터치 당김 훅 `usePullToRefresh`와 진행 표시 `PullIndicator`(`@eversync/ui/pull-to-refresh`, Emotion 없음)를 직접 만들어 피킹 앱과 함께 씀
+  - 브라우저 기본 당김 새로 고침과 겹치지 않게 `overscroll-behavior-y: contain`을 주고, 움직임 줄이기 설정이면 회전·전환을 뺌
+  - 접근성: 당김을 쓸 수 없는 키보드·낭독기 사용자를 위해 두 앱 머리글에 "새로 고침" 버튼(44px)을 두고, 새로 고치는 중·끝남·실패를 `role="status"`(실패는 `role="alert"`)로 알림(`@eversync/data/react`의 `useStoreRefresh`)
+- 테스트: 훅·진행 표시 단위 테스트, 두 앱의 버튼·터치 당김 컴포넌트 테스트, Playwright E2E(`e2e/pull-to-refresh.spec.ts`, 실제 터치 입력·axe)와 오프라인 E2E
+
+### 변경
+
+- README 스크린샷(점주 3장·피킹 2장)과 시각 회귀 기준 이미지(피킹 6장·점주 모바일 2장, CI 결과물)를 새 머리글에 맞춰 바꿈
+
 ## 1.7.1 - 2026-12-14
 
 ### 수정

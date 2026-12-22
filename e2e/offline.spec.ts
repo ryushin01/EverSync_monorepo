@@ -159,3 +159,16 @@ test("유통기한 재고: 폐기·입고 오류·입고가 네트워크 없이 
   await expect(page.getByRole("form", { name: "입고 등록" }).getByRole("status")).not.toBeEmpty();
   await expectRenderedOffline(page);
 });
+
+test("오프라인에서도 점주·피킹 앱의 새로 고침이 저장소를 다시 읽고 끝남을 알린다", async ({
+  page,
+}) => {
+  for (const path of ["owner/orders", "picking/"]) {
+    await page.goto(path);
+    await page.getByRole("button", { name: "새로 고침" }).click();
+    await expect(
+      page.getByRole("status").filter({ hasText: "최신 데이터로 새로 고쳤습니다." }),
+    ).toHaveCount(1);
+    await expectRenderedOffline(page);
+  }
+});
