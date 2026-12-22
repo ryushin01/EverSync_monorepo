@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.2 - 2026-12-23
+
+### 제거
+
+- 어떤 화면도 보내지 않던 `replace` 액션(상태 통째로 바꾸기)을 리듀서와 `Action` 타입에서 지움. 데이터 초기화는 처음부터 `store.reset()`이 맡고 있었음
+
 ## 1.8.1 - 2026-12-23
 
 ### 변경
