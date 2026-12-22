@@ -1,7 +1,7 @@
 import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
 import { AppStoreProvider } from "@eversync/data/react";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
@@ -9,11 +9,11 @@ import { parseQuantity } from "../pages/plan";
 import { createAppRouter } from "./router";
 
 function setup(path = "/") {
-  const store = createAppStore({
-    storage: createMemoryStorage(),
-    storageKey: "t",
-    createInitial: createDemoState,
-  });
+  const storage = createMemoryStorage();
+  const options = { storage, storageKey: "t", createInitial: createDemoState };
+  const store = createAppStore(options);
+  /** 같은 저장소를 쓰는 다른 화면(피킹·어드민)이 바꾼 것처럼 저장소에만 반영 */
+  const elsewhere = () => createAppStore(options);
   const router = createAppRouter({
     basepath: "/",
     history: createMemoryHistory({ initialEntries: [path] }),
@@ -23,7 +23,7 @@ function setup(path = "/") {
       <RouterProvider router={router} />
     </AppStoreProvider>,
   );
-  return { store, user: userEvent.setup() };
+  return { store, elsewhere, user: userEvent.setup() };
 }
 
 describe("parseQuantity", () => {
@@ -95,5 +95,42 @@ describe("점주 앱", () => {
     await user.click(screen.getByRole("tab", { name: "주문" }));
     expect(await screen.findByRole("heading", { level: 1, name: "Orders" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "주문" })).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("새로 고침 버튼을 누르면 저장소를 다시 읽고 진행·완료를 알린다", async () => {
+    const { store, elsewhere, user } = setup("/orders");
+    await screen.findByRole("heading", { level: 1, name: "Orders" });
+    const submitted = store.getState().orders.find((order) => order.status === "submitted");
+    if (!submitted) throw new Error("데모에 접수 주문이 없음");
+    elsewhere().dispatch({ type: "cancelOrder", orderId: submitted.id });
+    expect(store.getState().orders.find((order) => order.id === submitted.id)?.status).toBe(
+      "submitted",
+    );
+
+    await user.click(screen.getByRole("button", { name: "새로 고침" }));
+    expect(screen.getByText("새로 고치는 중…")).toHaveAttribute("role", "status");
+    expect(await screen.findByText("최신 데이터로 새로 고쳤습니다.")).toHaveAttribute(
+      "role",
+      "status",
+    );
+    expect(store.getState().orders.find((order) => order.id === submitted.id)?.status).toBe(
+      "cancelled",
+    );
+  });
+
+  it("본문을 맨 위에서 아래로 당겼다 놓으면 새로 고친다", async () => {
+    const { store, elsewhere } = setup("/stock");
+    await screen.findByRole("heading", { level: 1, name: "Stock" });
+    elsewhere().dispatch({ type: "discardStock", storeId: "seongsu", lotId: "S-002" });
+    const main = screen.getByRole("main");
+    // react-native-web의 터치 처리(Responder)가 changedTouches를 읽으므로 실제 터치처럼 함께 줌
+    const at = (clientY: number) => ({ touches: [{ clientY }], changedTouches: [{ clientY }] });
+    fireEvent.touchStart(main, at(10));
+    fireEvent.touchMove(main, at(260));
+    fireEvent.touchEnd(main, { changedTouches: [{ clientY: 260 }] });
+
+    expect(await screen.findByText("최신 데이터로 새로 고쳤습니다.")).toBeInTheDocument();
+    expect(store.getState().storeStock.seongsu?.some((lot) => lot.id === "S-002")).toBe(false);
+    expect(screen.queryByRole("button", { name: "돼지 앞다리살 폐기" })).toBeNull();
   });
 });

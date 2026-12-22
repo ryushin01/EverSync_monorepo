@@ -1,18 +1,18 @@
 import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
 import { AppStoreProvider } from "@eversync/data/react";
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 
 import { createAppRouter } from "./router";
 
 function setup(path = "/") {
-  const store = createAppStore({
-    storage: createMemoryStorage(),
-    storageKey: "t",
-    createInitial: createDemoState,
-  });
+  const storage = createMemoryStorage();
+  const options = { storage, storageKey: "t", createInitial: createDemoState };
+  const store = createAppStore(options);
+  /** 같은 저장소를 쓰는 다른 화면(점주·어드민)이 바꾼 것처럼 저장소에만 반영 */
+  const elsewhere = () => createAppStore(options);
   const router = createAppRouter({
     basepath: "/",
     history: createMemoryHistory({ initialEntries: [path] }),
@@ -22,7 +22,7 @@ function setup(path = "/") {
       <RouterProvider router={router} />
     </AppStoreProvider>,
   );
-  return { store, user: userEvent.setup() };
+  return { store, elsewhere, user: userEvent.setup() };
 }
 
 describe("피킹 태블릿", () => {
@@ -73,5 +73,38 @@ describe("피킹 태블릿", () => {
   it("없는 주문", async () => {
     setup("/order?id=NOPE");
     expect(await screen.findByRole("heading", { name: "주문 없음" })).toBeInTheDocument();
+  });
+
+  it("새로 고침 버튼을 누르면 대기열을 다시 읽고 진행·완료를 알린다", async () => {
+    const { store, elsewhere, user } = setup();
+    const submitted = await screen.findByRole("region", { name: /접수된 발주/ });
+    const order = store.getState().orders.find((item) => item.status === "submitted");
+    if (!order) throw new Error("데모에 접수 주문이 없음");
+    const start = { name: `피킹 시작 · ${order.id}` };
+    expect(within(submitted).getByRole("button", start)).toBeInTheDocument();
+    elsewhere().dispatch({ type: "cancelOrder", orderId: order.id });
+
+    await user.click(screen.getByRole("button", { name: "새로 고침" }));
+    expect(screen.getByText("새로 고치는 중…")).toHaveAttribute("role", "status");
+    expect(await screen.findByText("최신 데이터로 새로 고쳤습니다.")).toHaveAttribute(
+      "role",
+      "status",
+    );
+    expect(within(submitted).queryByRole("button", start)).toBeNull();
+  });
+
+  it("화면을 맨 위에서 아래로 당겼다 놓으면 새로 고친다", async () => {
+    const { store, elsewhere } = setup();
+    const submitted = await screen.findByRole("region", { name: /접수된 발주/ });
+    const order = store.getState().orders.find((item) => item.status === "submitted");
+    if (!order) throw new Error("데모에 접수 주문이 없음");
+    elsewhere().dispatch({ type: "cancelOrder", orderId: order.id });
+
+    const main = screen.getByRole("main");
+    fireEvent.touchStart(main, { touches: [{ clientY: 10 }] });
+    fireEvent.touchMove(main, { touches: [{ clientY: 260 }] });
+    fireEvent.touchEnd(main);
+    expect(await screen.findByText("최신 데이터로 새로 고쳤습니다.")).toBeInTheDocument();
+    expect(within(submitted).queryByRole("button", { name: `피킹 시작 · ${order.id}` })).toBeNull();
   });
 });

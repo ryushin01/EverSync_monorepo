@@ -1,8 +1,8 @@
 import { createAppStore, createDemoState, createMemoryStorage } from "@eversync/data";
 import { AppStoreProvider, useDispatchNotice } from "@eversync/data/react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { logoImage, logoSrcSet, logoWidthFor } from "./brand";
 import { eversyncBrand, eversyncFontPreload } from "./brand/vite-plugin";
@@ -10,6 +10,7 @@ import { TextField } from "./components/field";
 import { Logo } from "./components/logo";
 import { StatusMessage } from "./components/primitives";
 import { Shell, useFocusMainOnChange } from "./components/shell";
+import { PullIndicator, usePullToRefresh } from "./pull-to-refresh";
 
 describe("로고", () => {
   it("brand 폴더의 이미지(여러 크기)를 쓰고 비율을 지킨다", () => {
@@ -235,5 +236,68 @@ describe("useFocusMainOnChange", () => {
     expect(screen.getByRole("main")).not.toHaveFocus();
     rerender(<Page path="/orders" />);
     expect(screen.getByRole("main")).toHaveFocus();
+  });
+});
+
+describe("당겨서 새로 고침(usePullToRefresh)", () => {
+  function Scroller({ onRefresh }: { onRefresh: () => void }) {
+    const pull = usePullToRefresh(onRefresh, () => document.getElementById("list"));
+    return (
+      <>
+        <PullIndicator pull={pull} refreshing={false} />
+        <div id="list" role="list" aria-label="목록" />
+      </>
+    );
+  }
+  const drag = (el: HTMLElement, from: number, to: number) => {
+    fireEvent.touchStart(el, { touches: [{ clientY: from }] });
+    fireEvent.touchMove(el, { touches: [{ clientY: to }] });
+    fireEvent.touchEnd(el);
+  };
+
+  it("맨 위에서 임계 거리 넘게 당겼다 놓으면 새로 고친다", () => {
+    const onRefresh = vi.fn();
+    render(<Scroller onRefresh={onRefresh} />);
+    const list = screen.getByRole("list", { name: "목록" });
+    // 브라우저 기본 당김 새로 고침과 겹치지 않게 막음
+    expect(list.style.overscrollBehaviorY).toBe("contain");
+
+    drag(list, 0, 60);
+    expect(onRefresh).not.toHaveBeenCalled();
+    drag(list, 0, 200);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("스크롤이 맨 위가 아니면 당겨도 새로 고치지 않는다", () => {
+    const onRefresh = vi.fn();
+    render(<Scroller onRefresh={onRefresh} />);
+    const list = screen.getByRole("list", { name: "목록" });
+    list.scrollTop = 120;
+    drag(list, 0, 300);
+    expect(onRefresh).not.toHaveBeenCalled();
+  });
+
+  it("스크롤 영역을 주지 않으면 문서 전체에서 당김을 받는다", () => {
+    const onRefresh = vi.fn();
+    function Page() {
+      usePullToRefresh(onRefresh);
+      return <p>본문</p>;
+    }
+    const { unmount } = render(<Page />);
+    drag(screen.getByText("본문"), 10, 260);
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+    unmount();
+    expect(document.documentElement.style.overscrollBehaviorY).toBe("");
+  });
+
+  it("진행 표시는 장식이라 낭독기에 숨기고, 새로 고치는 동안 보인다", () => {
+    const { container, rerender } = render(<PullIndicator pull={0} refreshing={false} />);
+    const indicator = () => container.querySelector("[data-pull-indicator]");
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
+    expect(indicator()).toHaveAttribute("data-pull-indicator", "idle");
+    expect(indicator()).toHaveStyle({ opacity: "0" });
+    rerender(<PullIndicator pull={0} refreshing />);
+    expect(indicator()).toHaveAttribute("data-pull-indicator", "refreshing");
+    expect(indicator()).toHaveStyle({ opacity: "1" });
   });
 });

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
 import { createElement, type ReactNode } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import {
   AppStoreProvider,
@@ -9,6 +9,7 @@ import {
   useAppStore,
   useDemoReset,
   useDispatchNotice,
+  useStoreRefresh,
 } from "./react";
 import { createDemoState } from "./seed";
 import { createAppStore, createMemoryStorage } from "./store";
@@ -95,5 +96,52 @@ describe("React 훅", () => {
     expect(store.getState().orders.find((item) => item.id === submitted.id)?.status).toBe(
       "submitted",
     );
+  });
+
+  it("useStoreRefresh: 저장소를 다시 읽고 진행 중·끝남을 차례로 알린다", () => {
+    vi.useFakeTimers();
+    try {
+      const { store, wrapper } = setup();
+      const reload = vi.spyOn(store, "reload");
+      const { result } = renderHook(() => useStoreRefresh(300), { wrapper });
+      expect(result.current).toMatchObject({ refreshing: false, notice: { text: "" } });
+
+      act(() => result.current.refresh());
+      expect(reload).toHaveBeenCalledTimes(1);
+      expect(result.current).toMatchObject({
+        refreshing: true,
+        notice: { text: "새로 고치는 중…", tone: "info" },
+      });
+      // 진행 중에 다시 불러도 한 번만 읽음
+      act(() => result.current.refresh());
+      expect(reload).toHaveBeenCalledTimes(1);
+
+      act(() => vi.advanceTimersByTime(300));
+      expect(result.current).toMatchObject({
+        refreshing: false,
+        notice: { text: "최신 데이터로 새로 고쳤습니다.", tone: "info" },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("useStoreRefresh: 다시 읽다 실패하면 오류로 알리고 진행 표시를 거둔다", () => {
+    vi.useFakeTimers();
+    try {
+      const { store, wrapper } = setup();
+      vi.spyOn(store, "reload").mockImplementation(() => {
+        throw new Error("읽기 실패");
+      });
+      const { result } = renderHook(() => useStoreRefresh(300), { wrapper });
+      act(() => result.current.refresh());
+      act(() => vi.advanceTimersByTime(300));
+      expect(result.current).toMatchObject({
+        refreshing: false,
+        notice: { text: "새로 고치지 못했습니다. 다시 시도해 주세요.", tone: "error" },
+      });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
