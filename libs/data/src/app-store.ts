@@ -1,5 +1,6 @@
 import { createDemoState } from "./seed";
 import { createEmptyState } from "./state";
+import { createStorageStatus } from "./storage-status";
 import { createAppStore, createBrowserStore, createMemoryStorage, storageKeyFor } from "./store";
 import type { AppStore } from "./store";
 import {
@@ -24,7 +25,8 @@ export function createSharedStore({
   };
   const base =
     persist === "browser"
-      ? createBrowserStore(options)
+      ? // 저장 실패(공간 초과·사생활 보호 모드)를 성공처럼 보이지 않게 화면에 알림
+        createBrowserStore({ ...options, onPersist: createStorageStatus() })
       : createAppStore({ ...options, storage: createMemoryStorage() });
   return createSwitchableStore(base);
 }

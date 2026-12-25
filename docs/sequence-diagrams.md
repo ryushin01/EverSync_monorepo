@@ -25,7 +25,7 @@ sequenceDiagram
         화면-->>사용자: 오류 안내(role="alert")
     else 성공
         리듀서-->>저장소: 다음 상태
-        저장소->>LS: setItem(JSON) — 가득 차도 화면은 계속 동작
+        저장소->>LS: setItem(JSON) — 가득 차도 화면은 계속 동작하고 저장 실패를 role=status로 알림
         저장소-->>화면: emit() → 구독자 다시 그림, { ok: true }
         화면-->>사용자: 결과 안내(role="status")
     end
