@@ -17,7 +17,7 @@
 
 ## 배포 절차
 
-1. PR을 squash 병합하면 `.github/workflows/deploy.yml`이 main 푸시 때 `pnpm build` → `pnpm validate:html` → `deploy/_headers`를 `dist/site/_headers`로 복사 → `wrangler pages deploy dist/site`를 실행합니다.
+1. PR을 squash 병합하면 `.github/workflows/deploy.yml`이 main 푸시 때 `pnpm build`(`VITE_SITE_BASE=/`, `VITE_SITE_ORIGIN=https://eversync-ryushin01.pages.dev`, `VITE_DEMO=1`) → `pnpm validate:html` → `deploy/_headers`를 `dist/site/_headers`로 복사 → `wrangler pages deploy dist/site`를 실행합니다.
 2. 배포 뒤 `/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
 3. 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 절)를 만듭니다.
 

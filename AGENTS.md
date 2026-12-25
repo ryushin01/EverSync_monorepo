@@ -6,26 +6,26 @@
 
 - EverSync(에버싱크, 옛 이름 E2E): 식당의 일일 식자재 발주 → 창고 피킹 → 출고·납품 → 정산과 유통기한 기준 재고를 하나로 잇는 서비스입니다. 매장·식자재·주문은 모두 가상의 한식 체인 '한끼'의 데이터입니다.
 - 화면 축: 점주 모바일 앱(React Native, `/owner/`) · 피킹 태블릿 앱(`/picking/`) · 유통사 어드민 웹(`/admin/`), 그리고 세 축으로 들어가는 첫 화면(`/`)
-- 운영(공개 데모): https://eversync-ryushin01.pages.dev/ — Cloudflare Pages(프로젝트 `eversync-ryushin01`), 네 앱을 한 사이트(도메인 루트)에 올려 브라우저 저장소를 함께 씀. 2026-12-05 GitHub Pages에서 옮기고 이름을 E2E에서 EverSync로 바꿈
+- 운영(공개 데모): https://eversync-ryushin01.pages.dev/ — Cloudflare Pages 프로젝트 `eversync-ryushin01`. 네 앱을 한 사이트(도메인 루트)에 올려 브라우저 저장소를 함께 씀(2026-12-05 GitHub Pages에서 옮기며 이름을 E2E → EverSync로 바꿈)
 - 기본 모드는 백엔드가 없습니다(선택 모드: 로컬 Docker의 Zero 연결, `docs/sync-zero.md`). 데이터는 브라우저 `localStorage`(네이티브는 메모리)에만 둡니다. 백엔드를 새로 만들게 되면 먼저 보고합니다.
 
 ## 2. 기술 스택과 구조
 
 - Nx 24 + pnpm workspaces, Vite 8, React 19, TypeScript 6(strict), TanStack Router(코드 기반 라우트), Emotion(웹), React Native 0.89 + react-native-web(점주 앱), Lucide 아이콘, 로고 이미지(WebP·PNG), zod 4, Cloudflare Pages, html-validate
 - `libs/domain`: 계산 순수 함수(레시피 필요량, FEFO 할당, 발주 계획, 피킹, 납품 검수, 정산·부가세, 상태 전이·상태 묶음 판정 `isPicked`·`isShipped`·`isClosed`, CSV `toCsv`·`settlementsCsv`)와 zod 스키마·카탈로그. 화면 코드 없이 단위 테스트로만 검증합니다.
-- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영), React 훅(`@eversync/data/react`: `useAppState`·`useDispatchNotice`·`useDemoReset`·`useStoreRefresh`), 선택자
-- `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/` 한 폴더, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`: 파비콘·아이콘 링크와 OG·트위터 메타, `@eversync/ui/vite`), 웹용 당겨서 새로 고침(`@eversync/ui/pull-to-refresh`: `usePullToRefresh`·`PullIndicator`, Emotion 없음, 점주 웹 데모·피킹 공용)
+- `libs/data`: 전체 상태 스키마, 순수 리듀서(`reduce`), 데모 시드(`createDemoState`, 리듀서로 만듦), 저장소(`createAppStore`·`createBrowserStore`, 다른 탭 변경 반영, 저장 실패는 `storage-status.ts`가 `role="status"`로 알림), React 훅(`@eversync/data/react`: `useAppState`·`useDispatchNotice`·`useDemoReset`·`useStoreRefresh`), 선택자
+- `libs/ui`: 디자인 토큰(`@eversync/ui/tokens`, RN과 공용), 웹 공통 컴포넌트(Emotion), 글꼴(`@eversync/ui/fonts.css`), 로고·파비콘·OG 이미지(`src/brand/`, `@eversync/ui/brand`), 브랜드 Vite 플러그인(`eversyncBrand`, `@eversync/ui/vite`), 웹용 당겨서 새로 고침(`@eversync/ui/pull-to-refresh`, Emotion 없음, 점주 웹 데모·피킹 공용)
 - `libs/sync-zero`: 선택 모드 Zero 연결(스키마·뮤테이터·쿼리·저장소 `createZeroStore`·API 서버). `VITE_SYNC=zero` 빌드에서만 `import()`로 들어가고 기본 빌드에는 없습니다(`docs/sync-zero.md`).
 - `apps/hub`(4200) · `apps/owner`(4201, RN) · `apps/picking`(4202) · `apps/admin`(4203). 앱 안은 Feature-Sliced Design(`app → pages → widgets → features → entities → shared`)이고 Steiger(`pnpm lint:fsd`)가 검사합니다. 한 페이지에서만 쓰는 UI는 그 페이지 슬라이스에 둡니다.
 - 점주 앱: 화면은 React Native 컴포넌트로 쓰고, 웹 데모는 Vite에서 `react-native` → `react-native-web` 별칭으로 빌드합니다. 웹에서 HTML이 어긋나는 부분(버튼·탭·로고·아이콘)은 `*.web.tsx` 플랫폼 파일로 나눕니다. 네이티브 진입점은 `apps/owner/index.native.tsx`(Metro 설정·기기 빌드는 아직 없음).
-- 로고는 네이비 바탕(`#1e3a5f`)의 하늘색(`#87ceeb`) 무한대 표시(`libs/ui/src/brand/logo.svg`, 직접 제작)입니다. 그 SVG에서 만든 `logo-160/320/640.webp`·`logo-640.png`, `favicon.ico`(16·32·48), `icon-512.png`·`apple-touch-icon.png`(로고 바탕색으로 꽉 채움), `og-image.png`(1200×630)를 같은 폴더에 둡니다. 웹·점주 앱·플러그인이 모두 이 폴더에서만 읽습니다. 바꾸는 방법은 `docs/design.md`의 "로고"를 봅니다. 대체 텍스트는 "EverSync"이고, 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 프라이머리 컬러는 로고의 하늘색 `#87ceeb`(토큰 `signal`)입니다.
+- 로고는 네이비 바탕(`#1e3a5f`)의 하늘색(`#87ceeb`, 토큰 `signal`, 프라이머리 컬러) 무한대 표시입니다(`libs/ui/src/brand/logo.svg`, 직접 제작). 크기별 이미지·파비콘·OG 이미지도 같은 폴더에 있고 웹·점주 앱·플러그인이 이 폴더에서만 읽습니다. 대체 텍스트는 "EverSync", 옆에 "EverSync" 글자가 있으면 장식(`alt=""`)입니다. 파일 목록과 바꾸는 방법은 `docs/design.md`의 "로고".
 
 ## 3. 설치·개발 명령
 
 - 패키지 매니저: pnpm(`packageManager` 고정), Node.js 24 이상(`.node-version`)
 - `pnpm install` → `pnpm dev`(네 앱, http://localhost:4200/ 에서 프록시로 같은 출처) / 하나만: `pnpm dev:owner` 등
 - `pnpm build`: Nx로 네 앱을 빌드하고 `scripts/assemble-site.mjs`가 `dist/site`로 모읍니다. `pnpm preview`: `dist/site`를 배포처럼(SPA 대체 없음, 없는 주소는 404.html) http://localhost:4300/ 에 띄움
-- 환경 변수(이름만): `VITE_SITE_BASE`(기본 `/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://eversync-ryushin01.pages.dev`), `VITE_SYNC=zero`·`VITE_ZERO_SERVER`(Zero 연결 모드, 기본 꺼짐, 켜면 Docker 필요, 꺼져 있으면 번들에 Zero 코드 없음), `VITE_DEMO`(기본 켜짐, `0`이면 데모 안내 없이 카탈로그만 있는 빈 상태). 비밀 값은 없습니다. `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
+- 환경 변수(이름만, 비밀 값 없음): `VITE_SITE_BASE`(기본 `/`, `libs/ui/src/brand/vite-plugin.ts`의 `siteBase()`), `VITE_SITE_ORIGIN`(OG 절대 주소의 출처, 기본 `https://eversync-ryushin01.pages.dev`), `VITE_SYNC=zero`·`VITE_ZERO_SERVER`(Zero 연결 모드, 기본 꺼짐, 켜면 Docker 필요), `VITE_DEMO`(기본 켜짐, `0`이면 카탈로그만 있는 빈 상태). `.env` 없이 clone → install → dev/build만으로 시드 데이터로 모든 화면이 동작합니다.
 
 ## 4. 검사·테스트 명령
 
@@ -42,8 +42,8 @@
 
 - Zero 모드 로컬 검증(CI 제외): `pnpm sync:up` → `pnpm sync:api` → `pnpm sync:verify`
 - E2E 전에 한 번 `pnpm exec playwright install chromium`
-- 오프라인 E2E(`e2e/offline.spec.ts`, `offline` 프로젝트)는 localhost 밖 요청을 모두 끊고 모든 화면·주요 상태가 내용·글꼴·이미지·아이콘과 함께 뜨는지, 외부 요청이 0건인지, axe 위반이 없는지 봅니다. `zero-fallback` 프로젝트는 `pnpm build:zero`(`dist/site-zero`) 결과에서 zero-cache가 없을 때 기본 모드로 돌아가 안내가 뜨는지 봅니다. 포트는 `E2E_PORT`(기본 4300). 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 띄우는 방식을 함께 둡니다(`docs/demo-offline.md`).
-- CI(`.github/workflows/ci.yml`, push main·pull_request): 문서만 바뀌면 `check`가 `pnpm format:check`만 돌리고 나머지는 건너뜀. `check`(필수 검사)는 `pnpm check static`, `e2e`는 `pnpm check build e2e`(Playwright 브라우저 캐시), `visual`은 Playwright 이미지 컨테이너에서 `pnpm check site visual`, `lighthouse`는 앱마다 나란히 `pnpm check site lighthouse`. 커버리지·Lighthouse 표는 작업 요약에, 실패할 때만 리포트·차이 이미지(7일). 예산: `.size-limit.json`·`lighthouserc.cjs`(기준을 낮추지 않음)
+- E2E 프로젝트: `desktop`(흐름·axe 등), `offline`(`e2e/offline.spec.ts`, localhost 밖 요청을 끊고 모든 화면·주요 상태와 외부 요청 0건·axe 확인), `zero-fallback`(`pnpm build:zero`의 `dist/site-zero`에서 zero-cache가 없으면 기본 모드로 돌아가 안내가 뜨는지). 포트는 `E2E_PORT`(기본 4300). 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 함께 둡니다(`docs/demo-offline.md`).
+- CI(`.github/workflows/ci.yml`, push main·pull_request): 작업은 `check`(필수 검사, `pnpm check static`)·`e2e`·`visual`·`lighthouse`(앱마다)이고, 문서만 바뀌면 `check`가 `pnpm format:check`만 돌리고 나머지는 건너뜁니다. 예산은 `.size-limit.json`·`lighthouserc.cjs`(기준을 낮추지 않음). 작업별 명령·캐시·리포트는 `docs/quality.md`의 "CI".
 - 화면을 일부러 바꿨다면 `pnpm build && pnpm e2e:visual --update-snapshots`로 기준 이미지를 다시 만들어 함께 커밋합니다.
 - 테스트 원칙(Testing Library): 사용자가 보는 동작을 검사하고 요소는 역할·이름(`getByRole`)으로 찾습니다. 계산 로직을 바꾸면 `libs/domain` 단위 테스트를 먼저 고칩니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
 
@@ -67,7 +67,7 @@
 
 ## 7. 배포·릴리스
 
-- Cloudflare Pages: `.github/workflows/deploy.yml`이 main 푸시 때 빌드(`VITE_SITE_BASE=/`, `VITE_SITE_ORIGIN=https://eversync-ryushin01.pages.dev`, `VITE_DEMO=1`) → `validate:html` → `deploy/_headers`(보안·캐시 헤더)를 넣어 `wrangler pages deploy`로 올립니다. 시크릿 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)·`CLOUDFLARE_ACCOUNT_ID`. 없는 주소는 404.html(SPA 대체 없음)이라 화면 경로마다 `index.html` 복사본을 만듭니다. CSP는 `_headers`와 빌드한 HTML의 `<meta>`(`eversyncSecurityMeta`) 둘 다로 줍니다.
+- Cloudflare Pages: main에 병합하면 `.github/workflows/deploy.yml`이 빌드 → `validate:html` → `deploy/_headers`(보안·캐시 헤더)를 넣어 `wrangler pages deploy`로 올립니다(시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 빌드 변수·절차·되돌리기는 `docs/DEPLOYMENT.md`). 없는 주소는 404.html(SPA 대체 없음)이라 화면 경로마다 `index.html` 복사본을 만들고, CSP는 `_headers`와 빌드한 HTML의 `<meta>`(`eversyncSecurityMeta`) 둘 다로 줍니다.
 - 배포 뒤 `/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
 - 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `EverSync_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
 
