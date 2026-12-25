@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.4 - 2026-12-25
+
+### 보안
+
+- 간접 의존성 `domutils`를 3.2.2에서 4.1.2로 올림(Dependabot 경고 6건, 높음 2·보통 4). 3.x에는 고친 판이 없어 `pnpm-workspace.yaml`의 `overrides`로 주 버전을 올리고, 짝이 맞는 `css-select` 7.0.0도 함께 올림. 점주 앱의 `react-native-svg` → `css-select` 경로에서만 쓰고, 앱은 그 기능(`react-native-svg/css`)을 쓰지 않아 화면과 기능은 그대로
+
 ## 1.8.3 - 2026-12-25
 
 ### 수정
