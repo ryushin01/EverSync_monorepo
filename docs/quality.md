@@ -68,4 +68,4 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 - 캐시: pnpm 저장소(`setup-node`), Nx 로컬 캐시(`NX_CACHE_DIRECTORY=.nx/cache`)와 Vitest·Vite 캐시(`apps/*`·`libs/*`의 `node_modules/.vite`)를 `actions/cache`로
 - `concurrency`로 같은 브랜치의 이전 실행 취소
 - 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일 보관)
-- 필수 검사는 `Lint · FSD · Format · Typecheck · Test`(`check`) 하나(이름을 바꾸면 main 보호 설정도 바꿔야 함). `e2e`·`visual`·`lighthouse`는 필수가 아니라서 실패해도 병합이 막히지 않으므로, 병합 전에 `gh pr checks`로 모든 작업이 통과했는지 확인함
+- 필수 검사는 `Lint · FSD · Format · Typecheck · Test`(`check`)와 `Build · Size · E2E`(`e2e`) 둘(이름을 바꾸면 main 보호 설정도 바꿔야 함). 문서만 바뀐 PR에서도 두 작업은 단계만 건너뛰고 성공합니다. `visual`·`lighthouse`는 필수가 아니라서 실패해도 병합이 막히지 않으므로, 병합 전에 `gh pr checks`로 모든 작업이 통과했는지 확인함

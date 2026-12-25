@@ -43,7 +43,7 @@
 - Zero 모드 로컬 검증(CI 제외): `pnpm sync:up` → `pnpm sync:api` → `pnpm sync:verify`
 - E2E 전에 한 번 `pnpm exec playwright install chromium`
 - E2E 프로젝트: `desktop`(흐름·axe 등), `offline`(`e2e/offline.spec.ts`, localhost 밖 요청을 끊고 모든 화면·주요 상태와 외부 요청 0건·axe 확인), `zero-fallback`(`pnpm build:zero`의 `dist/site-zero`에서 zero-cache가 없으면 기본 모드로 돌아가 안내가 뜨는지). 포트는 `E2E_PORT`(기본 4300). 외부 요청을 새로 만들면 짧은 시간 제한 뒤 내장 데이터로 대신하고 `role="status"` 안내를 함께 둡니다(`docs/demo-offline.md`).
-- CI(`.github/workflows/ci.yml`, push main·pull_request): 작업은 `check`(필수 검사, `pnpm check static`)·`e2e`·`visual`·`lighthouse`(앱마다)이고, 문서만 바뀌면 `check`가 `pnpm format:check`만 돌리고 나머지는 건너뜁니다. 예산은 `.size-limit.json`·`lighthouserc.cjs`(기준을 낮추지 않음). 작업별 명령·캐시·리포트는 `docs/quality.md`의 "CI".
+- CI(`.github/workflows/ci.yml`, push main·pull_request): 작업은 `check`(필수 검사, `pnpm check static`)·`e2e`(필수 검사)·`visual`·`lighthouse`(앱마다)이고, 문서만 바뀌면 `check`가 `pnpm format:check`만 돌리고 나머지는 건너뜁니다. 예산은 `.size-limit.json`·`lighthouserc.cjs`(기준을 낮추지 않음). 작업별 명령·캐시·리포트는 `docs/quality.md`의 "CI".
 - 화면을 일부러 바꿨다면 `pnpm build && pnpm e2e:visual --update-snapshots`로 기준 이미지를 다시 만들어 함께 커밋합니다.
 - 테스트 원칙(Testing Library): 사용자가 보는 동작을 검사하고 요소는 역할·이름(`getByRole`)으로 찾습니다. 계산 로직을 바꾸면 `libs/domain` 단위 테스트를 먼저 고칩니다. 버그를 고치면 고치기 전에 실패하는 테스트를 함께 넣습니다.
 
