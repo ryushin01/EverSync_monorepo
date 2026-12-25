@@ -37,6 +37,8 @@ export interface CreateStoreOptions {
   storageKey: string;
   createInitial: (today: IsoDate) => AppState;
   clock?: () => Date;
+  /** 저장할 때마다 결과를 알림. false면 바뀐 내용이 메모리에만 있어 새로 고치면 사라짐 */
+  onPersist?: (saved: boolean) => void;
 }
 
 /** 저장된 JSON을 스키마로 검증. 깨졌거나 버전이 다르면 null */
@@ -63,11 +65,14 @@ export function createAppStore(options: CreateStoreOptions): AppStore {
     return fresh;
   };
   const persist = (next: AppState) => {
+    let saved = true;
     try {
       options.storage.setItem(options.storageKey, JSON.stringify(next));
     } catch {
-      // 저장 공간이 가득 차도 화면은 계속 동작(새로 고치면 사라짐)
+      // 저장 공간이 가득 차도 화면은 계속 동작(새로 고치면 사라짐). 실패는 숨기지 않고 알림
+      saved = false;
     }
+    options.onPersist?.(saved);
   };
 
   let state = load();
@@ -111,14 +116,18 @@ export function createAppStore(options: CreateStoreOptions): AppStore {
  * localStorage를 쓸 수 없으면(사생활 보호 모드 등) 메모리에만 둠.
  */
 export function createBrowserStore(options: Omit<CreateStoreOptions, "storage">): AppStore {
-  let storage: KeyValueStorage;
+  let storage: KeyValueStorage | null;
   try {
     storage = window.localStorage;
     storage.getItem(options.storageKey);
   } catch {
-    storage = createMemoryStorage();
+    storage = null;
   }
-  const store = createAppStore({ ...options, storage });
+  // 메모리 대체는 쓰기가 늘 성공하므로 저장 결과를 넘기지 않고, 저장되지 않는다고 한 번만 알림
+  const store = storage
+    ? createAppStore({ ...options, storage })
+    : createAppStore({ ...options, storage: createMemoryStorage(), onPersist: undefined });
+  if (!storage) options.onPersist?.(false);
   window.addEventListener("storage", (event) => {
     if (event.key === options.storageKey || event.key === null) store.reload();
   });

@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.3 - 2026-12-25
+
+### 수정
+
+- 브라우저 저장소에 쓰지 못해도(저장 공간 초과, 사생활 보호 모드로 `localStorage`가 막힘) 저장된 것처럼 보이던 것을 고침. 저장하지 못한 동안 화면 아래 `role="status"` 띠로 "이 브라우저에 저장하지 못했습니다. 새로 고치면 바뀐 내용이 사라집니다."를 보여 주고, 다시 저장되면 지움(`libs/data/src/storage-status.ts`, `createAppStore`의 `onPersist`)
+
 ## 1.8.2 - 2026-12-23
 
 ### 제거

@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 
 import { createDemoState } from "./seed";
+import { createStorageStatus, UNSAVED_MESSAGE } from "./storage-status";
 import { createAppStore, createBrowserStore, createMemoryStorage } from "./store";
 import { bindSyncStatus, CONNECTED_MESSAGE, createSwitchableStore, FALLBACK_MESSAGE } from "./sync";
 
@@ -72,6 +73,61 @@ describe("createBrowserStore", () => {
     try {
       const store = createBrowserStore(options);
       expect(store.getState().orders.length).toBeGreaterThan(0);
+    } finally {
+      if (original) Object.defineProperty(window, "localStorage", original);
+    }
+  });
+});
+
+describe("저장 실패 안내", () => {
+  const firstSubmitted = (store: ReturnType<typeof makeBase>) =>
+    store.getState().orders.find((order) => order.status === "submitted")?.id ?? "";
+
+  it("저장 공간이 가득 차면 role=status로 알리고, 다시 저장되면 지운다", () => {
+    let full = false;
+    const memory = createMemoryStorage();
+    const store = createAppStore({
+      storage: {
+        ...memory,
+        setItem: (key, value) => {
+          if (full) throw new DOMException("가득 참", "QuotaExceededError");
+          memory.setItem(key, value);
+        },
+      },
+      storageKey: "t",
+      createInitial: createDemoState,
+      onPersist: createStorageStatus(),
+    });
+    expect(document.querySelector("[data-storage-status]")).toBeNull();
+
+    full = true;
+    // 화면은 계속 동작하므로 결과는 성공이지만, 저장되지 않았음을 알려야 함
+    expect(store.dispatch({ type: "cancelOrder", orderId: firstSubmitted(store) }).ok).toBe(true);
+    const status = document.querySelector<HTMLElement>("[data-storage-status]");
+    expect(status?.getAttribute("role")).toBe("status");
+    expect(status?.textContent).toBe(UNSAVED_MESSAGE);
+
+    full = false;
+    store.reset();
+    expect(document.querySelector("[data-storage-status]")).toBeNull();
+  });
+
+  it("localStorage를 쓸 수 없어 메모리에만 두면 처음부터 알린다", () => {
+    const original = Object.getOwnPropertyDescriptor(window, "localStorage");
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      get: () => {
+        throw new DOMException("막힘", "SecurityError");
+      },
+    });
+    try {
+      const store = createBrowserStore({
+        storageKey: "t",
+        createInitial: createDemoState,
+        onPersist: createStorageStatus(),
+      });
+      store.dispatch({ type: "cancelOrder", orderId: firstSubmitted(store) });
+      expect(document.querySelectorAll("[data-storage-status]")).toHaveLength(1);
     } finally {
       if (original) Object.defineProperty(window, "localStorage", original);
     }

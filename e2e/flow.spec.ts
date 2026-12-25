@@ -81,3 +81,17 @@ test("데이터 초기화로 처음 상태로 돌아간다", async ({ page }) =>
   await page.getByRole("button", { name: "되돌리기" }).click();
   await expect(page.getByRole("region", { name: /접수된 발주 1/ })).toBeVisible();
 });
+
+test("브라우저 저장소에 쓰지 못하면 저장되지 않았다고 알린다", async ({ page }) => {
+  // 저장 공간이 가득 찬 브라우저를 흉내 냄(쓰기만 실패)
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("가득 참", "QuotaExceededError");
+    };
+  });
+  await page.goto("owner/");
+  await page.getByRole("button", { name: "발주 넣기" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "저장하지 못했습니다" })).toHaveText(
+    "이 브라우저에 저장하지 못했습니다. 새로 고치면 바뀐 내용이 사라집니다.",
+  );
+});
