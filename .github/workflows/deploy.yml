@@ -2,6 +2,7 @@ name: Deploy
 
 # main에 병합되면 사이트를 빌드해 Cloudflare Pages(https://eversync-ryushin01.pages.dev/)에 올립니다.
 # 네 앱을 한 사이트(도메인 루트)에 올려 브라우저 저장소를 함께 씁니다. 커밋을 만들지 않습니다.
+# 손으로 실행(workflow_dispatch)할 때도 main만 올립니다. 다른 브랜치를 고르면 작업이 건너뛰어집니다.
 on:
   push:
     branches: [main]
@@ -25,6 +26,8 @@ env:
 jobs:
   deploy:
     name: Cloudflare Pages
+    # 병합 전 브랜치 코드가 운영에 올라가지 않게 main에서만 실행
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: production

@@ -12,7 +12,7 @@
 
 1. Deploy 실행 로그에서 빌드·`validate:html`·`wrangler pages deploy` 중 어느 단계인지 봅니다.
 2. `wrangler` 인증 오류면 `CLOUDFLARE_API_TOKEN`(Pages 편집 권한)과 `CLOUDFLARE_ACCOUNT_ID` 비밀 값을 확인합니다.
-3. 원인을 고친 뒤 Actions에서 Deploy를 `workflow_dispatch`로 다시 실행합니다.
+3. 원인을 고친 뒤 Actions에서 Deploy를 `main`에서 수동 실행합니다(`workflow_dispatch`, 다른 브랜치를 고르면 건너뜀).
 
 ### 새로 고치면 404가 뜸
 
