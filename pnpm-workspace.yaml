@@ -29,3 +29,7 @@ overrides:
   "minimatch@>=11.0.6 <11.0.10": ^11.0.10
   # css-what 8.1.0 미만: 선택자 파서 보안 경고(6.x 패치판 없음, 2026-12-14 경고). react-native-svg → css-select
   "css-what@<8.1.0": ^8.1.0
+  # domutils 4.1.0 미만: 보안 경고 6건(3.x 패치판 없음, 2026-12-25 경고). react-native-svg → css-select, 앱은 react-native-svg/css를 쓰지 않음
+  # css-select 5는 domutils 4에서 빠진 함수(isTag)를 써서 domutils 4용인 7로 함께 올림
+  "css-select@<7": ^7.0.0
+  "domutils@<4.1.0": ^4.1.0
