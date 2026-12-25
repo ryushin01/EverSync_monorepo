@@ -17,6 +17,26 @@ const control = css`
   }
 `;
 
+// 셀렉트의 네이티브 화살표는 오른쪽 테두리에 붙어 그려지므로 직접 그립니다.
+// 보이는 꺾쇠 끝과 테두리 사이를 글자 왼쪽 여백(12px)에 맞춥니다(그림 둘레 빈 공간 약 3px을 뺀 9px). 색은 colors.ink입니다.
+const selectArrow = css`
+  &:not([multiple], [size]) {
+    appearance: none;
+    padding-right: 32px;
+    background: ${colors.surface}
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6 8 10.5 12.5 6' fill='none' stroke='%23ece6dc' stroke-width='1.5'/%3E%3C/svg%3E")
+      no-repeat right 9px center / 16px;
+  }
+  /* 강제 색 모드에서는 시스템 색으로 그려지는 네이티브 화살표로 되돌립니다. */
+  @media (forced-colors: active) {
+    &:not([multiple], [size]) {
+      appearance: auto;
+      padding-right: 12px;
+      background-image: none;
+    }
+  }
+`;
+
 interface BaseFieldProps {
   label: string;
   error?: string | undefined;
@@ -106,7 +126,7 @@ export function SelectField({
       </label>
       <select
         id={ids.id}
-        css={control}
+        css={[control, selectArrow]}
         aria-invalid={error ? true : undefined}
         aria-describedby={ids.describedBy}
         {...props}
