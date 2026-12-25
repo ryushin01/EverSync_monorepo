@@ -69,7 +69,7 @@
 
 - Cloudflare Pages: main에 병합하면 `.github/workflows/deploy.yml`이 빌드 → `validate:html` → `deploy/_headers`(보안·캐시 헤더)를 넣어 `wrangler pages deploy`로 올립니다(시크릿 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`, 빌드 변수·절차·되돌리기는 `docs/DEPLOYMENT.md`). 없는 주소는 404.html(SPA 대체 없음)이라 화면 경로마다 `index.html` 복사본을 만들고, CSP는 `_headers`와 빌드한 HTML의 `<meta>`(`eversyncSecurityMeta`) 둘 다로 줍니다.
 - 배포 뒤 `/`, `owner/`, `picking/`, `admin/`과 하위 화면(새로 고침 포함)이 200인지, 화면이 실제로 그려지는지 확인합니다.
-- 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `EverSync_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
+- 릴리스: 병합 뒤 태그·GitHub 릴리스 `vX.Y.Z`(대상은 병합 커밋 전체 SHA, 본문은 CHANGELOG 해당 절) → `bash ~/Documents/Archive/Backup/backup.sh` → 보관함 `01_Projects/EverSync_monorepo/EverSync_monorepo v1.0.0 고도화 계획.md`에 진행 기록 → 소개가 바뀌면 프로필 README 표 갱신
 
 ## 8. 보안·주의사항
 
