@@ -1,6 +1,6 @@
 # 시퀀스 다이어그램
 
-EverSync는 서버 없이 브라우저 저장소(`localStorage`) 하나를 네 앱(첫 화면·점주·피킹·어드민)이 함께 쓰는 구조입니다. 모든 상태 변경은 `store.dispatch(action)` → 순수 리듀서(`libs/data/src/reducer.ts`의 `reduce`)로 하고, 계산은 `libs/domain`의 순수 함수가 합니다. (1.8.1 기준)
+EverSync는 서버 없이 브라우저 저장소(`localStorage`) 하나를 네 앱(첫 화면·점주·피킹·어드민)이 함께 쓰는 구조입니다. 모든 상태 변경은 `store.dispatch(action)` → 순수 리듀서(`libs/data/src/reducer.ts`의 `reduce`)로 하고, 계산은 `libs/domain`의 순수 함수가 합니다. (1.8.3 기준)
 
 ## 1. 상태 변경 한 번(dispatch)
 

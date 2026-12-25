@@ -33,7 +33,7 @@ scripts/     사이트 조립(assemble-site.mjs: 앱 합치기·화면 경로별
 ## 데이터 흐름
 
 1. 화면은 `useAppState()`로 전체 상태를 구독하고, 파생 값(발주 계획, 피킹 요약, 정산 초안)은 `libs/domain`의 순수 함수로 그때그때 계산합니다.
-2. 바꿀 때는 `store.dispatch(action)`을 부릅니다. 저장소가 시각(`now`, `today`)을 붙여 순수 리듀서 `reduce`를 돌리고, 결과를 `localStorage`에 저장한 뒤 구독자에게 알립니다.
+2. 바꿀 때는 `store.dispatch(action)`을 부릅니다. 저장소가 시각(`now`, `today`)을 붙여 순수 리듀서 `reduce`를 돌리고, 결과를 `localStorage`에 저장한 뒤 구독자에게 알립니다. 저장하지 못하면(공간 초과, `localStorage`가 막혀 메모리로 대체) 화면은 계속 동작하되 `role="status"` 띠로 새로 고치면 사라진다고 알립니다(`libs/data/src/storage-status.ts`).
 3. 규칙 위반(예: 단계 건너뛰기, 지난 날짜 발주)은 리듀서가 `DomainError`를 던지고, 저장소가 `{ ok: false, message }`로 바꿔 화면이 `role="alert"`로 보여 줍니다. 상태는 바뀌지 않습니다.
 4. 같은 출처의 다른 탭이 저장하면 `storage` 이벤트로 다시 읽습니다. 그래서 점주·피킹·어드민을 한 사이트에 둡니다.
 5. 저장된 값은 읽을 때마다 `appStateSchema`(zod)로 검증하고, 깨졌거나 버전이 다르면 처음 상태로 다시 만듭니다.

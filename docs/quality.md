@@ -6,13 +6,13 @@
 
 `scripts/check.mjs`가 CI와 같은 검사를 단계별로 돌리고, CI도 이 스크립트를 부릅니다. 끝에 단계별 시간을 찍습니다.
 
-| 단계         | 내용                                                                                                             |
-| ------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `static`     | ESLint · Prettier · Nx affected로 바뀐 프로젝트만 Steiger·`tsc`·Vitest(커버리지) · 스크립트 테스트 · 커버리지 표 |
-| `build`      | 사이트 빌드 · html-validate · Zero 모드 빌드(`dist/site-zero`) · size-limit                                      |
-| `e2e`        | Playwright `desktop`·`offline`·`zero-fallback`(흐름·axe·오프라인·Zero 대체 동작)                                 |
-| `visual`     | 시각 회귀(Playwright 공식 Docker 이미지에서)                                                                     |
-| `lighthouse` | Lighthouse CI(파일로만 저장). `site`는 사이트 빌드만(Lighthouse 작업용)                                          |
+| 단계         | 내용                                                                                                           |
+| ------------ | -------------------------------------------------------------------------------------------------------------- |
+| `static`     | ESLint · Stylelint · Prettier · Nx affected로 바뀐 프로젝트만 Steiger·`tsc`·Vitest(커버리지) · 스크립트 테스트 |
+| `build`      | 사이트 빌드 · html-validate · Zero 모드 빌드(`dist/site-zero`) · size-limit                                    |
+| `e2e`        | Playwright `desktop`·`offline`·`zero-fallback`(흐름·axe·오프라인·Zero 대체 동작)                               |
+| `visual`     | 시각 회귀(Playwright 공식 Docker 이미지에서)                                                                   |
+| `lighthouse` | Lighthouse CI(파일로만 저장). `site`는 사이트 빌드만(Lighthouse 작업용)                                        |
 
 ```bash
 pnpm check                    # 모든 단계
@@ -49,16 +49,17 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 | 피킹    | 89 → 79            | 100    | 96       | 100 |
 | 어드민  | 80 → 70            | 100    | 96       | 100 |
 
-- 잰 값은 도입 때 CI 두 번의 중앙값 중 낮은 값입니다. 성능 점수는 같은 코드에서도 실행마다 흔들려(피킹 97 → 89 관찰) 잰 값에서 0.1을 뺀 값을 하한으로 둡니다. 나머지는 잰 값 그대로입니다. 기준은 낮추지 않습니다(예외: 어드민 성능은 CI 값이 0.72 안팎에서 오르내려 1.4.8에서 0.85 → 0.8로 조정, 2026-12-23 대표 결정으로 확정).
+- 잰 값은 도입 때 CI 두 번의 중앙값 중 낮은 값입니다. 성능 점수는 실행마다 흔들려(피킹 97 → 89 관찰) 잰 값에서 0.1을 뺀 값이 하한이고, 나머지는 잰 값 그대로입니다.
+- 기준은 낮추지 않습니다. 예외는 어드민 성능 하나입니다: CI 값이 0.72 안팎에서 오르내려 1.4.8에서 0.85 → 0.8로 조정했고 2026-12-23 대표 결정으로 확정했습니다.
 - 권장사항 96은 Chrome Issues 패널의 CSP 항목(`inspector-issues`) 때문입니다.
 
 ## 접근성
 
-- axe(WCAG 2.0·2.1·2.2 A/AA 태그)를 모든 화면(`e2e/a11y.spec.ts`)과 주요 상태(`e2e/offline.spec.ts`: 발주 → 피킹 → 출고 → 검수 → 정산, 유통기한 재고 폐기·입고 오류·입고, 어드민 발주 상태별 목록)와 Zero 대체 안내(`e2e/zero-fallback.spec.ts`)에서 돌립니다. Lighthouse 접근성 점수도 기준에 넣습니다.
+- axe(WCAG 2.0·2.1·2.2 A/AA 태그)를 모든 화면(`e2e/a11y.spec.ts`), 주요 상태(`e2e/offline.spec.ts`, 목록은 [demo-offline.md](demo-offline.md)의 "검사"), Zero 대체 안내(`e2e/zero-fallback.spec.ts`)에서 돌립니다. Lighthouse 접근성 점수도 기준에 넣습니다.
 
 ## CI(`.github/workflows/ci.yml`)
 
-- 경로 필터: 작업마다 첫 단계(`scripts/ci-changes.sh`)에서 문서(`*.md`, `docs/`)만 바뀌었으면 나머지 단계를 건너뜀(작업은 통과, `check` 작업은 `pnpm format:check`만 돌림). 필터 작업을 따로 두면 러너 배정을 한 번 더 기다려 느려져 작업 안에 둠
+- 경로 필터: 작업마다 첫 단계(`scripts/ci-changes.sh`)가 문서(`*.md`, `docs/`)만 바뀌었는지 보고, 그렇다면 나머지 단계를 건너뛰고 통과(`check`만 `pnpm format:check`를 돌림). 필터 작업을 따로 두면 러너 배정을 한 번 더 기다려 작업 안에 둠
 - `check`(필수 검사): `pnpm check static`(Nx affected)
 - `e2e`: `pnpm check build e2e`. 한 번 빌드한 결과를 E2E가 다시 씀. Playwright 브라우저(`~/.cache/ms-playwright`)를 캐시해 맞으면 시스템 의존성만 설치. 워커는 러너 코어 수만큼
 - `visual`: Playwright 공식 이미지 컨테이너(`mcr.microsoft.com/playwright:v<@playwright/test 버전>-noble`, `ci.yml`에 고정이라 Playwright를 올리면 함께 바꿈)에서 `pnpm check site visual`(기준 이미지와 같은 글꼴 환경, 브라우저 포함)
@@ -67,4 +68,4 @@ E2E_PORT=4310 LHCI_PORT=4410 pnpm check   # 다른 세션과 포트가 겹칠 �
 - 캐시: pnpm 저장소(`setup-node`), Nx 로컬 캐시(`NX_CACHE_DIRECTORY=.nx/cache`)와 Vitest·Vite 캐시(`apps/*`·`libs/*`의 `node_modules/.vite`)를 `actions/cache`로
 - `concurrency`로 같은 브랜치의 이전 실행 취소
 - 실패할 때만 Playwright 리포트·차이 이미지·Lighthouse 결과를 올림(7일 보관)
-- 필수 검사는 `Lint · FSD · Format · Typecheck · Test` 하나(이름을 바꾸면 main 보호 설정도 바꿔야 함)
+- 필수 검사는 `Lint · FSD · Format · Typecheck · Test`(`check`) 하나(이름을 바꾸면 main 보호 설정도 바꿔야 함). `e2e`·`visual`·`lighthouse`는 필수가 아니라서 실패해도 병합이 막히지 않으므로, 병합 전에 `gh pr checks`로 모든 작업이 통과했는지 확인함
