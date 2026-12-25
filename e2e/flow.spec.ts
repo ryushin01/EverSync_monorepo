@@ -95,3 +95,14 @@ test("브라우저 저장소에 쓰지 못하면 저장되지 않았다고 알�
     "이 브라우저에 저장하지 못했습니다. 새로 고치면 바뀐 내용이 사라집니다.",
   );
 });
+
+test("셀렉트 화살표는 오른쪽 테두리에서 글자 여백만큼 떨어져 있다", async ({ page }) => {
+  for (const path of ["admin/orders", "admin/inventory"]) {
+    await page.goto(path);
+    const select = page.getByRole("combobox").first();
+    // 네이티브 화살표를 끄고, 오른쪽 9px 자리의 그림과 긴 글이 겹치지 않을 안쪽 여백을 둔다
+    await expect(select).toHaveCSS("appearance", "none");
+    await expect(select).toHaveCSS("background-position", "calc(100% - 9px) 50%");
+    await expect(select).toHaveCSS("padding-right", "32px");
+  }
+});
