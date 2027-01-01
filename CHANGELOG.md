@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.9 - 2027-01-01
+
+### 추가
+
+- 비밀값 검사(gitleaks 8.30.1, 체크섬 고정)를 CI와 커밋 훅에 넣음. CI는 커밋 기록 전체를, 훅은 커밋할 변경만 봄
+
 ## 1.8.8 - 2027-01-01
 
 의존성 묶음을 올렸습니다(Dependabot #70을 ryushin01 커밋으로 다시 만듦). 화면과 기능은 그대로입니다.

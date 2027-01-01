@@ -49,7 +49,7 @@
 
 ## 5. 코드 스타일
 
-- Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all. CSS는 Stylelint(`stylelint-config-standard`). pre-commit(husky)이 스테이징 파일에만 lint-staged(eslint --fix, stylelint --fix, prettier)를 돌립니다.
+- Prettier(`.prettierrc`): 너비 100, 큰따옴표, 세미콜론, trailing comma all. CSS는 Stylelint(`stylelint-config-standard`). pre-commit(husky)이 스테이징 파일에만 lint-staged(eslint --fix, stylelint --fix, prettier)를 돌립니다. 훅은 그 전에 gitleaks로 커밋할 변경에 비밀값이 있는지 보고(설치돼 있을 때만, `brew install gitleaks`), CI는 커밋 기록 전체를 봅니다.
 - TypeScript strict(`noUncheckedIndexedAccess` 포함). `any`·`as` 단언(`as const`만 허용)·`@ts-ignore` 금지. 외부 입력(브라우저 저장소, 주소의 검색 값, 폼)은 zod로 검증합니다(`appStateSchema`, 어드민 `/orders?status=`, 주문 상세 `/order?id=`, 입고 폼).
 - 정적 호스팅에서 새로 고쳐도 열리도록 화면 경로는 고정 경로만 씁니다(바뀌는 값은 `?id=` 같은 검색 값). 새 화면 경로를 만들면 `scripts/assemble-site.mjs`의 경로 목록에 더합니다(그 경로에 `index.html` 복사본을 만듦).
 - 상태 변경은 모두 `store.dispatch(action)` → 순수 리듀서로 합니다. 규칙 위반은 `DomainError` 메시지로 돌려 화면에 보여 줍니다.
