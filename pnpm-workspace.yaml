@@ -8,16 +8,16 @@ allowBuilds:
   "@rocicorp/zero-sqlite3": false
   protobufjs: false
 minimumReleaseAgeExclude:
-  - "@nx/nx-darwin-arm64@24.1.1"
-  - "@nx/nx-darwin-x64@24.1.1"
-  - "@nx/nx-freebsd-x64@24.1.1"
-  - "@nx/nx-linux-arm-gnueabihf@24.1.1"
-  - "@nx/nx-linux-arm64-gnu@24.1.1"
-  - "@nx/nx-linux-arm64-musl@24.1.1"
-  - "@nx/nx-linux-x64-gnu@24.1.1"
-  - "@nx/nx-linux-x64-musl@24.1.1"
-  - "@nx/nx-win32-arm64-msvc@24.1.1"
-  - "@nx/nx-win32-x64-msvc@24.1.1"
+  - "@nx/nx-darwin-arm64@24.2.1"
+  - "@nx/nx-darwin-x64@24.2.1"
+  - "@nx/nx-freebsd-x64@24.2.1"
+  - "@nx/nx-linux-arm-gnueabihf@24.2.1"
+  - "@nx/nx-linux-arm64-gnu@24.2.1"
+  - "@nx/nx-linux-arm64-musl@24.2.1"
+  - "@nx/nx-linux-x64-gnu@24.2.1"
+  - "@nx/nx-linux-x64-musl@24.2.1"
+  - "@nx/nx-win32-arm64-msvc@24.2.1"
+  - "@nx/nx-win32-x64-msvc@24.2.1"
   - nx@24.1.1
 overrides:
   # ws 8.23.4 미만: 프레임 처리·압축 해제의 DoS 등(8.23.4에서 모두 고침, 2027-01-01 경고)
