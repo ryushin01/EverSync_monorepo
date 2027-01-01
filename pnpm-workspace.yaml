@@ -20,6 +20,10 @@ minimumReleaseAgeExclude:
   - "@nx/nx-win32-x64-msvc@24.1.1"
   - nx@24.1.1
 overrides:
+  # ws 8.23.4 미만: 프레임 처리·압축 해제의 DoS 등(8.23.4에서 모두 고침, 2027-01-01 경고)
+  "ws@>=8 <8.23.4": ^8.23.4
+  # nx가 1.1.0에 고정해 둔 glob 계산기의 취약점(1.1.11에서 고침)
+  "@isaacs/nonrecursive-glob-match@<1.1.11": ^1.1.14
   "cross-spawn@>=7 <7.1.0": ^7.1.0
   # gcp-metadata가 gaxios 7.1.3에 고정 — 7.3.1부터 rimraf(glob 10)를 쓰지 않음
   "gaxios@>=7 <7.3.1": ^7.3.1
