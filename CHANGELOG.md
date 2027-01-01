@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.8 - 2027-01-01
+
+의존성 묶음을 올렸습니다(Dependabot #70을 ryushin01 커밋으로 다시 만듦). 화면과 기능은 그대로입니다.
+
+- 의존성: TanStack Router 1.172.1, lucide-react 1.96.0, `@vitejs/plugin-react` 6.4.0, jsdom 31.3.0, Steiger 0.11.1, `@feature-sliced/steiger-plugin` 0.10.0, Vite 8.4.6, `@rocicorp/zero` 1.14.0, globals 17.15.1, lint-staged 17.7.1, Nx 24.2.1, Stylelint 18.3.0, typescript-eslint 8.79.0
+
 ## 1.8.7 - 2027-01-01
 
 ### 보안
