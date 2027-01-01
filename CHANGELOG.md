@@ -2,6 +2,12 @@
 
 이 문서는 [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) 형식을 따르고, 버전은 [Semantic Versioning](https://semver.org/lang/ko/)을 따릅니다.
 
+## 1.8.7 - 2027-01-01
+
+### 보안
+
+- 하위 의존성을 고친 판으로 올림 — `ws` 8.23.4·7.5.16, `@isaacs/nonrecursive-glob-match` 1.1.14. 1.8.6의 갱신 뒤 새로 드러난 보안 경고를 막음. 운영에서 돌아가는 화면과 기능은 그대로
+
 ## 1.8.6 - 2027-01-01
 
 ### 보안
